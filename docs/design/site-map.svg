@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="932" viewBox="0 0 1280 932">
+  <title>Takhti site map</title>
+  <g id="background">
+    <rect x="0" y="0" width="1280" height="932" fill="#FFFFFF"/>
+  </g>
+  <g id="title">
+    <text x="48" y="56" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#16233B">Takhti site map</text>
+    <text x="48" y="84" font-family="Inter, Arial, sans-serif" font-size="16" fill="#4F5D75">First version. Solid arrow: place in the structure. Dashed arrow: shortcut.</text>
+  </g>
+  <g id="S1-sign-in">
+    <rect x="530" y="120" width="220" height="88" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="602.9" y="160" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S1 Sign in</text>
+    <text x="614.6" y="180" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">/sign-in</text>
+  </g>
+  <g id="student-area">
+    <rect x="48" y="264" width="640" height="472" rx="4" fill="#FFFFFF" stroke="#6B7A93" stroke-width="1" stroke-dasharray="6 4"/>
+    <text x="64" y="716" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#4F5D75">Students. Top bar tabs: My work, Courses</text>
+  </g>
+  <g id="teacher-area">
+    <rect x="720" y="264" width="512" height="472" rx="4" fill="#FFFFFF" stroke="#6B7A93" stroke-width="1" stroke-dasharray="6 4"/>
+    <text x="736" y="716" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#4F5D75">Teachers. Top bar tabs: To mark, one for each course</text>
+  </g>
+  <g id="S2-my-work">
+    <rect x="90" y="320" width="220" height="88" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="154.1" y="350" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S2 My work</text>
+    <text x="167.8" y="370" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">/my-work</text>
+    <text x="165.9" y="390" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">Home, tab</text>
+  </g>
+  <g id="S3-courses">
+    <rect x="426" y="320" width="220" height="88" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="490.9" y="350" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S3 Courses</text>
+    <text x="507" y="370" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">/courses</text>
+    <text x="523.3" y="390" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">Tab</text>
+  </g>
+  <g id="S4-course-page">
+    <rect x="426" y="456" width="220" height="88" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="473.7" y="496" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S4 Course page</text>
+    <text x="473.6" y="516" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">/courses/:courseId</text>
+  </g>
+  <g id="S5-assignment">
+    <rect x="426" y="592" width="220" height="88" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="476.8" y="632" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S5 Assignment</text>
+    <text x="442.9" y="652" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">/assignments/:assignmentId</text>
+  </g>
+  <g id="S6-to-mark">
+    <rect x="970" y="320" width="220" height="88" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="1035.7" y="350" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S6 To mark</text>
+    <text x="1048.9" y="370" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">/teaching</text>
+    <text x="1045.9" y="390" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">Home, tab</text>
+  </g>
+  <g id="S7-class-register">
+    <rect x="970" y="456" width="220" height="88" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="1013.9" y="486" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S7 Class register</text>
+    <text x="986.5" y="506" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">/teaching/courses/:courseId</text>
+    <text x="1013" y="526" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">Tab for each course</text>
+  </g>
+  <g id="S8-mark-submission">
+    <rect x="960" y="592" width="240" height="88" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="1000.8" y="622" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S8 Mark submission</text>
+    <text x="1005.3" y="642" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">/teaching/submissions</text>
+    <text x="1031.9" y="662" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">/:submissionId</text>
+  </g>
+  <g id="S1-to-S2">
+    <line x1="600" y1="208" x2="600" y2="236" stroke="#16233B" stroke-width="1.5"/>
+    <line x1="600" y1="236" x2="200" y2="236" stroke="#16233B" stroke-width="1.5"/>
+    <line x1="200" y1="236" x2="200" y2="320" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="200,320 205,311 195,311" fill="#16233B"/>
+    <text x="330" y="228" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#16233B">Student</text>
+  </g>
+  <g id="S1-to-S6">
+    <line x1="680" y1="208" x2="680" y2="236" stroke="#16233B" stroke-width="1.5"/>
+    <line x1="680" y1="236" x2="1080" y2="236" stroke="#16233B" stroke-width="1.5"/>
+    <line x1="1080" y1="236" x2="1080" y2="320" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="1080,320 1085,311 1075,311" fill="#16233B"/>
+    <text x="850" y="228" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#16233B">Teacher</text>
+  </g>
+  <g id="S2-to-S3">
+    <line x1="310" y1="364" x2="426" y2="364" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="426,364 417,359 417,369" fill="#16233B"/>
+  </g>
+  <g id="S3-to-S4">
+    <line x1="536" y1="408" x2="536" y2="456" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="536,456 541,447 531,447" fill="#16233B"/>
+  </g>
+  <g id="S4-to-S5">
+    <line x1="536" y1="544" x2="536" y2="592" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="536,592 541,583 531,583" fill="#16233B"/>
+  </g>
+  <g id="S2-to-S5-shortcut">
+    <line x1="200" y1="408" x2="200" y2="636" stroke="#16233B" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <line x1="200" y1="636" x2="426" y2="636" stroke="#16233B" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <polygon points="426,636 417,631 417,641" fill="#16233B"/>
+    <text x="216" y="626" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#16233B">Assignment title</text>
+  </g>
+  <g id="S6-to-S7">
+    <line x1="1080" y1="408" x2="1080" y2="456" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="1080,456 1085,447 1075,447" fill="#16233B"/>
+  </g>
+  <g id="S7-to-S8">
+    <line x1="1080" y1="544" x2="1080" y2="592" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="1080,592 1085,583 1075,583" fill="#16233B"/>
+  </g>
+  <g id="S6-to-S8-shortcut">
+    <line x1="970" y1="364" x2="860" y2="364" stroke="#16233B" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <line x1="860" y1="364" x2="860" y2="636" stroke="#16233B" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <line x1="860" y1="636" x2="960" y2="636" stroke="#16233B" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <polygon points="960,636 951,631 951,641" fill="#16233B"/>
+    <text x="876" y="626" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#16233B">Mark</text>
+  </g>
+  <g id="dialogs-and-messages">
+    <text x="48" y="780" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#16233B">Dialogs and messages (not separate screens)</text>
+    <text x="48" y="808" font-family="Inter, Arial, sans-serif" font-size="16" fill="#16233B">S5: "Submit this assignment?"</text>
+    <text x="48" y="832" font-family="Inter, Arial, sans-serif" font-size="16" fill="#16233B">S7: "Set an assignment"</text>
+    <text x="48" y="856" font-family="Inter, Arial, sans-serif" font-size="16" fill="#16233B">S5, S7 and S8: "Keep editing" or "Discard" when there is unsaved text</text>
+    <text x="48" y="880" font-family="Inter, Arial, sans-serif" font-size="16" fill="#16233B">"Page not found": any unknown or forbidden address. Its button opens S2 for students and S6 for teachers</text>
+    <text x="48" y="912" font-family="Inter, Arial, sans-serif" font-size="16" fill="#4F5D75">Every screen after S1 has the account menu. Sign out opens S1.</text>
+  </g>
+</svg>
