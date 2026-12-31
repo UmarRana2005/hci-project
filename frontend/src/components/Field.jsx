@@ -1,5 +1,10 @@
 import { CircleAlert } from 'lucide-react';
 
+// The browser may leave the lower part of a long box outside the window. This shows all of it.
+function showWhole(event) {
+  event.target.scrollIntoView({ block: 'nearest' });
+}
+
 // A label, an optional hint, the input, and an error message under it.
 // unit is text beside a short input, such as "out of 20".
 export function Field({ id, label, hint, error, unit, long, inputRef, ...inputProps }) {
@@ -13,6 +18,7 @@ export function Field({ id, label, hint, error, unit, long, inputRef, ...inputPr
       ref={inputRef}
       aria-describedby={describedBy || undefined}
       aria-invalid={error ? true : undefined}
+      onFocus={long ? showWhole : undefined}
       {...inputProps}
     />
   );

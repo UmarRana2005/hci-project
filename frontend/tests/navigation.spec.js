@@ -27,14 +27,18 @@ async function fillSignIn(page, email, password = 'takhti123') {
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
 }
-async function askToSubmit(page) {
-  await page.getByLabel('Link to your work').fill(LINK);
+const typeLink = (page) => page.getByLabel('Link to your work').fill(LINK);
+async function sendWork(page) {
+  await typeLink(page);
   await press(page, 'button', 'Submit assignment');
 }
 async function submitWork(page) {
-  await askToSubmit(page);
-  await press(page, 'button', 'Submit');
+  await sendWork(page);
   await expect(page.getByText('Submitted, on time')).toBeVisible();
+}
+async function expectCursorInLink(page) {
+  await expect(page.getByLabel('Link to your work')).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Submit assignment' })).toBeInViewport({ ratio: 1 });
 }
 async function fillAssignment(page) {
   await press(page, 'button', 'Set an assignment');
@@ -50,10 +54,7 @@ const FAIL_TO_SAVE = {
     await press(page, 'button', 'Sign in');
   },
   S3: (page) => press(page, 'button', 'Enrol'),
-  S5: async (page) => {
-    await askToSubmit(page);
-    await press(page, 'button', 'Submit');
-  },
+  S5: sendWork,
   S7: async (page) => {
     await fillAssignment(page);
     await press(page, 'button', 'Set assignment');
@@ -122,13 +123,14 @@ const WALKS = {
     after: (page) => expect(page.getByLabel('Email')).toHaveValue('taha.javed@takhti.example'),
   },
 
-  N15: { text: 'Write ten SQL queries' },
-  N16: {},
-  N17: { who: 'Taha' },
+  N15: { text: 'Write ten SQL queries', after: (page) => expect(page.locator('h1')).toBeFocused() },
+  N16: { after: expectCursorInLink },
+  N17: {},
+  N18: { who: 'Taha' },
 
-  N18: {},
-  N19: { after: (page) => expect(page.getByRole('button', { name: 'Undo' })).toBeVisible() },
-  N20: {
+  N19: {},
+  N20: { after: (page) => expect(page.getByRole('button', { name: 'Undo' })).toBeVisible() },
+  N21: {
     // The sample data has too few students to fill the course, so the answer is faked here.
     // The real rule is tested in backend/tests/test_student.py.
     before: async (page) => {
@@ -144,28 +146,32 @@ const WALKS = {
       await expect(page.getByText('All 8 places are taken')).toBeVisible();
     },
   },
-  N21: {
+  N22: {
     before: (page) => press(page, 'button', 'Enrol'),
     after: (page) => expect(page.getByRole('button', { name: 'Enrol in Web Programming' })).toBeVisible(),
   },
-  N22: {
+  N23: {
     before: (page) => page.getByLabel('Search courses').fill('astronomy'),
     after: (page) => expect(page.getByRole('heading', { name: 'Web Programming' })).toBeVisible(),
   },
 
-  N23: {},
   N24: {},
-  N25: { text: 'Write ten SQL queries' },
+  N25: {},
+  N26: { text: 'Write ten SQL queries' },
+  N27: { after: expectCursorInLink },
 
-  N26: { path: '/my-work', before: (page) => press(page, 'link', 'Write ten SQL queries') },
-  N27: { text: 'Back to Database Systems' },
-  N28: {},
-  N29: { text: 'Database Systems' },
-  N30: {
-    before: (page) => page.getByLabel('Link to your work').fill(LINK),
-    after: (page) => expect(page.getByRole('dialog', { name: 'Submit this assignment?' })).toBeVisible(),
+  N28: { path: '/my-work', before: (page) => press(page, 'link', 'Write ten SQL queries') },
+  N29: { text: 'Back to Database Systems' },
+  N30: {},
+  N31: { text: 'Database Systems' },
+  N32: {
+    before: typeLink,
+    after: async (page) => {
+      await expect(page.getByText('Submitted, on time')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
+    },
   },
-  N31: {
+  N33: {
     before: (page) => page.getByLabel('Link to your work').fill('my homework'),
     after: async (page) => {
       await expect(page.locator('.field-error')).toContainText('http://');
@@ -173,34 +179,73 @@ const WALKS = {
       await expect(page.getByLabel('Link to your work')).toBeFocused();
     },
   },
-  N32: { before: askToSubmit, after: (page) => expect(page.getByText('Submitted, on time')).toBeVisible() },
-  N33: {
+  N34: {
     query: '?demo=offline-save',
-    before: askToSubmit,
+    before: typeLink,
     after: async (page) => {
       await expect(page.getByRole('alert')).toContainText('connection was lost');
       await expect(page.getByLabel('Link to your work')).toHaveValue(LINK);
       await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
     },
   },
-  N34: { before: askToSubmit, after: (page) => expect(page.getByLabel('Link to your work')).toHaveValue(LINK) },
-  N35: { before: submitWork, after: (page) => expect(page.getByLabel('Link to your work')).toHaveValue(LINK) },
+  N35: {
+    before: submitWork,
+    after: async (page) => {
+      await expect(page.getByText('Your work is not submitted now.')).toBeVisible();
+      await expect(page.getByText('Not submitted', { exact: true })).toBeVisible();
+      await expect(page.getByLabel('Link to your work')).toHaveValue(LINK);
+      await expect(page.getByLabel('Link to your work')).toBeFocused();
+    },
+  },
   N36: {
+    // The teacher's mark is faked here. The real rule is tested in backend/tests/test_student.py.
+    before: async (page) => {
+      await submitWork(page);
+      await page.route('**/submission', (route) =>
+        route.fulfill({
+          status: 409,
+          json: { detail: { message: 'This work is already marked, so it cannot be undone.', field: null } },
+        }),
+      );
+      await page.route('**/api/assignments/*', async (route) => {
+        const answer = await route.fetch();
+        const work = await answer.json();
+        await route.fulfill({ json: { ...work, submission: { ...work.submission, mark: 16, comment: 'Good' } } });
+      });
+    },
+    after: async (page) => {
+      await expect(page.getByRole('alert')).toContainText('already marked');
+      await expect(page.getByText('Marked, 16 out of 20')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Undo' })).toHaveCount(0);
+    },
+  },
+  N37: {
+    path: `/assignments/${WORK.clinic}`,
+    query: '?demo=offline-save',
+    before: (page) => expect(page.getByText('Submitted, on time')).toBeVisible(),
+    after: async (page) => {
+      await expect(page.getByRole('alert')).toContainText('your work is still submitted');
+      await press(page, 'button', 'Try again');
+      await expect(page.getByLabel('Link to your work')).toHaveValue(/example\.com/);
+    },
+  },
+  N38: { before: submitWork, after: (page) => expect(page.getByLabel('Link to your work')).toHaveValue(LINK) },
+  N39: {
     before: async (page) => {
       await submitWork(page);
       await press(page, 'button', 'Replace link');
     },
     after: (page) => expect(page.getByText('Submitted, on time')).toBeVisible(),
   },
-  N37: { path: `/assignments/${WORK.erDiagram}`, text: 'https://example.com/zoya/draw-an-er-diagram-for-a-library', newTab: true },
-  N38: {
+  N40: { path: `/assignments/${WORK.erDiagram}`, text: 'https://example.com/zoya/draw-an-er-diagram-for-a-library', newTab: true },
+  N41: {
     before: async (page) => {
       await page.getByLabel('Link to your work').fill(LINK);
       await press(page, 'tab', 'My work');
     },
     after: (page) => expect(page.getByLabel('Link to your work')).toHaveValue(LINK),
   },
-  N39: {
+  N42: {
     before: async (page) => {
       await page.getByLabel('Link to your work').fill(LINK);
       await press(page, 'tab', 'My work');
@@ -208,20 +253,20 @@ const WALKS = {
     lands: 'S2',
   },
 
-  N40: {},
-  N41: { who: 'Waqas', text: 'Technical Writing' },
+  N43: {},
+  N44: { who: 'Waqas', text: 'Technical Writing' },
 
-  N42: {},
-  N43: { after: (page) => expect(page.locator('.student-list')).toBeVisible() },
-  N44: { before: openRow, after: (page) => expect(page.locator('.student-list')).toHaveCount(0) },
-  N45: { before: openRow },
-  N46: { before: openRow, after: (page) => expect(page.getByLabel('Mark', { exact: true })).toHaveValue('18') },
-  N47: { after: (page) => expect(page.getByRole('dialog', { name: 'Set an assignment' })).toBeVisible() },
-  N48: {
+  N45: {},
+  N46: { after: (page) => expect(page.locator('.student-list')).toBeVisible() },
+  N47: { before: openRow, after: (page) => expect(page.locator('.student-list')).toHaveCount(0) },
+  N48: { before: openRow },
+  N49: { before: openRow, after: (page) => expect(page.getByLabel('Mark', { exact: true })).toHaveValue('18') },
+  N50: { after: (page) => expect(page.getByRole('dialog', { name: 'Set an assignment' })).toBeVisible() },
+  N51: {
     before: fillAssignment,
     after: (page) => expect(page.locator('.register').getByText('Design an index', { exact: true })).toBeVisible(),
   },
-  N49: {
+  N52: {
     before: async (page) => {
       await fillAssignment(page);
       await page.getByLabel('Due date').fill('2020-01-01');
@@ -232,18 +277,18 @@ const WALKS = {
       await expect(page.getByText('This date is in the past.')).toBeVisible();
     },
   },
-  N50: {
+  N53: {
     before: (page) => press(page, 'button', 'Set an assignment'),
     after: (page) => expect(page.getByRole('dialog')).toHaveCount(0),
   },
-  N51: {
+  N54: {
     before: async (page) => {
       await fillAssignment(page);
       await press(page, 'button', 'Cancel');
     },
     after: (page) => expect(page.getByLabel('Title')).toHaveValue('Design an index'),
   },
-  N52: {
+  N55: {
     before: async (page) => {
       await fillAssignment(page);
       await page.keyboard.press('Escape');
@@ -251,8 +296,8 @@ const WALKS = {
     after: (page) => expect(page.getByRole('dialog')).toHaveCount(0),
   },
 
-  N53: {},
-  N54: {
+  N56: {},
+  N57: {
     path: OPEN.S7.path,
     before: async (page) => {
       await openRow(page);
@@ -262,21 +307,21 @@ const WALKS = {
     // The row that the teacher was working in is still open.
     after: (page) => expect(page.locator('.student-list')).toBeVisible(),
   },
-  N55: {},
-  N56: { text: 'Database Systems' },
-  N57: { text: 'https://example.com/zoya/normalise-the-clinic-tables', newTab: true },
-  N58: {
+  N58: {},
+  N59: { text: 'Database Systems' },
+  N60: { text: 'https://example.com/zoya/normalise-the-clinic-tables', newTab: true },
+  N61: {
     before: (page) => page.getByLabel('Mark', { exact: true }).fill('15'),
     after: (page) => expect(page.getByText('Mark saved: 15 out of 20.')).toBeVisible(),
   },
-  N59: {
+  N62: {
     before: (page) => page.getByLabel('Mark', { exact: true }).fill('15'),
     after: async (page) => {
       await expect(page.getByText('This is the next submission')).toBeVisible();
       await expect(page.getByLabel('Mark', { exact: true })).toHaveValue('');
     },
   },
-  N60: {
+  N63: {
     // Mark everything else first, so that this is the last one.
     before: async (page) => {
       const waiting = await (await page.request.get('/api/teaching/to-mark')).json();
@@ -287,7 +332,7 @@ const WALKS = {
     },
     after: (page) => expect(page.getByText('Nothing is waiting to be marked.')).toBeVisible(),
   },
-  N61: {
+  N64: {
     text: ['Save mark', 'Save and open next'],
     before: (page) => page.getByLabel('Mark', { exact: true }).fill('25'),
     after: async (page) => {
@@ -295,14 +340,14 @@ const WALKS = {
       await expect(page.getByLabel('Mark', { exact: true })).toHaveValue('25');
     },
   },
-  N62: {
+  N65: {
     before: async (page) => {
       await page.getByLabel('Comment').fill('Good work');
       await press(page, 'tab', 'To mark');
     },
     after: (page) => expect(page.getByLabel('Comment')).toHaveValue('Good work'),
   },
-  N63: {
+  N66: {
     before: async (page) => {
       await page.getByLabel('Comment').fill('Good work');
       await press(page, 'tab', 'To mark');
@@ -311,8 +356,8 @@ const WALKS = {
   },
 
   // A student opens a teacher address, and a teacher opens an unknown one.
-  N64: { who: 'Zoya', path: '/teaching', notFound: true },
-  N65: { who: 'Farhana', path: '/no-such-page', notFound: true },
+  N67: { who: 'Zoya', path: '/teaching', notFound: true },
+  N68: { who: 'Farhana', path: '/no-such-page', notFound: true },
 };
 
 // ---------- The tests ----------

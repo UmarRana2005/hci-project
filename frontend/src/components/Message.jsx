@@ -1,9 +1,17 @@
+import { useEffect, useRef } from 'react';
 import { CircleAlert, CircleCheck } from 'lucide-react';
 
 // role="alert" makes a screen reader read the message at once.
 export function ErrorMessage({ children, tryAgain }) {
+  const box = useRef(null);
+
+  // The message may appear below the window. Scroll just enough to show all of it.
+  useEffect(() => {
+    box.current.scrollIntoView({ block: 'nearest' });
+  }, []);
+
   return (
-    <div className="message message-error" role="alert">
+    <div ref={box} className="message message-error" role="alert">
       <CircleAlert size={20} aria-hidden="true" />
       <div>
         <p>{children}</p>

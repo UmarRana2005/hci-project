@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { send } from '../api.js';
 import { checkLink } from '../checks.js';
-import { Dialog } from '../components/Dialog.jsx';
 import { Field } from '../components/Field.jsx';
 import { LeaveGuard } from '../components/LeaveGuard.jsx';
 import { Loaded } from '../components/Loading.jsx';
@@ -10,7 +9,7 @@ import { DoneMessage, ErrorMessage } from '../components/Message.jsx';
 import { BackLink, Breadcrumb, PageTitle } from '../components/Page.jsx';
 import { WorkStatus } from '../components/Status.jsx';
 import { WorkLink } from '../components/WorkLink.jsx';
-import { formatDay, formatTime, relativeDay } from '../dates.js';
+import { formatDay, formatTime, isPast, relativeDay } from '../dates.js';
 import { useLoad } from '../useLoad.js';
 import { useUser } from '../user.jsx';
 
@@ -69,7 +68,9 @@ export function S5Assignment() {
 // The one part of S5 that changes with the state of the work.
 function SubmissionPanel({ assignment, onSaved }) {
   const { submission } = assignment;
+  const pressedSubmit = useLocation().state?.submit === true; // came from a Submit button on S2 or S4
   const [replacing, setReplacing] = useState(false);
+  const [undone, setUndone] = useState(null); // the link and note that Undo took back
   const [doneText, setDoneText] = useState('');
   const heading = useRef(null);
   const showForm = !submission || replacing;
@@ -83,6 +84,7 @@ function SubmissionPanel({ assignment, onSaved }) {
 
   function saved(newSubmission) {
     setReplacing(false);
+    setUndone(null);
     setDoneText(
       newSubmission.late
         ? 'Submitted late. Your teacher can still mark it.'
@@ -91,21 +93,31 @@ function SubmissionPanel({ assignment, onSaved }) {
     onSaved(newSubmission);
   }
 
+  function takenBack() {
+    setUndone({ link: submission.link, note: submission.note });
+    setDoneText('Undone. Your work is not submitted now. Your link is still in the form.');
+    onSaved(null);
+  }
+
   return (
     <section className="panel">
       <h2 ref={heading} tabIndex={-1}>
         Your submission
       </h2>
-      <DoneMessage>{!showForm && doneText}</DoneMessage>
+      <DoneMessage>{!replacing && doneText}</DoneMessage>
       {showForm ? (
         <SubmitForm
           assignment={assignment}
+          typed={undone}
+          startInLink={pressedSubmit || replacing || undone !== null}
           onSaved={saved}
           onKeep={replacing ? () => setReplacing(false) : null}
         />
       ) : (
         <Result
           assignment={assignment}
+          onUndone={takenBack}
+          onChanged={onSaved}
           onReplace={() => {
             setDoneText('');
             setReplacing(true);
@@ -116,12 +128,45 @@ function SubmissionPanel({ assignment, onSaved }) {
   );
 }
 
-function Result({ assignment, onReplace }) {
+function Result({ assignment, onUndone, onChanged, onReplace }) {
   const { submission } = assignment;
+  const { setUser } = useUser();
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
   const isMarked = submission.mark !== null;
+  const wouldBecomeLate = !submission.late && isPast(assignment.dueDate);
+
+  async function undo() {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await send('DELETE', `/assignments/${assignment.id}/submission`);
+      onUndone();
+    } catch (problem) {
+      setBusy(false);
+      if (problem.kind === 'signedOut') setUser(null);
+      else if (problem.kind === 'notFound') onUndone(); // already undone, for example in another tab
+      else setError(problem);
+      if (problem.kind === 'refused') showMark();
+    }
+  }
+
+  // The teacher marked the work while this page was open, so get the mark.
+  async function showMark() {
+    try {
+      onChanged((await send('GET', `/assignments/${assignment.id}`)).submission);
+    } catch {
+      // The message already says why Undo did not work.
+    }
+  }
 
   return (
     <>
+      {error?.kind === 'connection' && (
+        <ErrorMessage tryAgain={undo}>The connection was lost, so your work is still submitted.</ErrorMessage>
+      )}
+      {error && error.kind !== 'connection' && <ErrorMessage>{error.message}</ErrorMessage>}
       <p className="facts">
         <WorkStatus submission={submission} assignment={assignment} />
         <span>
@@ -144,61 +189,74 @@ function Result({ assignment, onReplace }) {
         </>
       )}
       {!isMarked && (
-        <div className="button-row">
-          <button type="button" className="button" onClick={onReplace}>
-            Replace link
-          </button>
-        </div>
+        <>
+          <div className="button-row">
+            <button type="button" className="button" onClick={undo}>
+              {busy ? 'Undoing…' : 'Undo'}
+            </button>
+            <button type="button" className="button" onClick={onReplace}>
+              Replace link
+            </button>
+          </div>
+          <p className="small soft after-buttons">
+            {wouldBecomeLate
+              ? 'The due date has passed. If you undo or replace your work now, it becomes late.'
+              : 'You can undo or replace your work until your teacher marks it.'}
+          </p>
+        </>
       )}
     </>
   );
 }
 
-// onKeep is given only when the student is replacing an earlier link.
-function SubmitForm({ assignment, onSaved, onKeep }) {
+// typed:       the link and note to start with after Undo
+// startInLink: puts the cursor in the link field
+// onKeep:      given only when the student is replacing an earlier link
+function SubmitForm({ assignment, typed, startInLink, onSaved, onKeep }) {
   const { setUser } = useUser();
   const before = assignment.submission ?? { link: '', note: '' };
-  const [link, setLink] = useState(before.link);
-  const [note, setNote] = useState(before.note);
+  const [link, setLink] = useState(typed?.link ?? before.link);
+  const [note, setNote] = useState(typed?.note ?? before.note);
   const [linkError, setLinkError] = useState(null);
   const [sendError, setSendError] = useState(null);
-  const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
+  const form = useRef(null);
   const linkField = useRef(null);
 
   const isReplacing = onKeep !== null;
   const unsaved = link !== before.link || note !== before.note;
 
+  // Show the whole form, so that the Submit assignment button is on the screen too.
   useEffect(() => {
-    if (isReplacing) linkField.current.focus();
-  }, [isReplacing]);
+    if (!startInLink) return;
+    form.current.scrollIntoView({ block: 'nearest' });
+    linkField.current.focus();
+  }, [startInLink]);
 
-  function check(event) {
-    event.preventDefault();
+  async function submit(event) {
+    event?.preventDefault(); // there is no event when Try again is pressed
+    if (busy) return;
     const error = checkLink(link);
     setLinkError(error);
     setSendError(null);
-    if (error) linkField.current.focus();
-    else setAsking(true);
-  }
+    if (error) {
+      linkField.current.focus();
+      return;
+    }
 
-  async function submit() {
-    if (busy) return;
     setBusy(true);
-    setSendError(null);
     try {
       onSaved(await send('PUT', `/assignments/${assignment.id}/submission`, { link, note }));
-    } catch (error) {
-      setAsking(false);
+    } catch (problem) {
       setBusy(false);
-      if (error.kind === 'signedOut') setUser(null);
-      else if (error.field === 'link') setLinkError(error.message);
-      else setSendError(error);
+      if (problem.kind === 'signedOut') setUser(null);
+      else if (problem.field === 'link') setLinkError(problem.message);
+      else setSendError(problem);
     }
   }
 
   return (
-    <form onSubmit={check} noValidate>
+    <form ref={form} className="submit-form" onSubmit={submit} noValidate>
       {!isReplacing && (
         <p>
           <WorkStatus submission={null} assignment={assignment} />
@@ -231,7 +289,7 @@ function SubmitForm({ assignment, onSaved, onKeep }) {
       {sendError && sendError.kind !== 'connection' && <ErrorMessage>{sendError.message}</ErrorMessage>}
       <div className="button-row">
         <button type="submit" className="button button-main">
-          {busy && !asking ? 'Submitting…' : 'Submit assignment'}
+          {busy ? 'Submitting…' : 'Submit assignment'}
         </button>
         {isReplacing && (
           <button type="button" className="button" onClick={onKeep}>
@@ -239,21 +297,6 @@ function SubmitForm({ assignment, onSaved, onKeep }) {
           </button>
         )}
       </div>
-
-      {asking && (
-        <Dialog title="Submit this assignment?" onCancel={() => setAsking(false)}>
-          <p>Your teacher will be able to open this link:</p>
-          <p className="typed-text">{link.trim()}</p>
-          <div className="button-row">
-            <button type="button" className="button button-main" onClick={submit}>
-              {busy ? 'Submitting…' : 'Submit'}
-            </button>
-            <button type="button" className="button" onClick={() => setAsking(false)}>
-              Cancel
-            </button>
-          </div>
-        </Dialog>
-      )}
       <LeaveGuard unsaved={unsaved} />
     </form>
   );
