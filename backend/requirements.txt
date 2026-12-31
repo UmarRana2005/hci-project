@@ -1,0 +1,7 @@
+fastapi==0.170.8
+uvicorn==0.58.0
+sqlmodel==0.0.67
+
+# For the tests
+pytest==9.2.0
+httpx==0.29.0
