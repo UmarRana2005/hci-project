@@ -23,14 +23,15 @@ const STUDENT = {
   ],
   arrows: [
     { from: [520, 300], to: [710, 300], label: ['Sign in'] },
-    { from: [1190, 300], to: [1380, 300], label: ['Assignment', 'title'] },
+    { from: [1190, 300], to: [1380, 300], label: ['Submit,', 'or the title'] },
     { from: [950, 450], to: [950, 560], label: ['Courses tab, or', 'See all your courses'] },
     { from: [1190, 750], to: [1380, 750], label: ['Open course'] },
-    { from: [1620, 560], to: [1620, 450], label: ['Assignment title'] },
+    { from: [1620, 560], to: [1620, 450], label: ['Submit, or the', 'assignment title'] },
   ],
   notes: [
     'S5 goes back to the screen the student came from: Back to My work, or Back to the course.',
     'S4 has Back to Courses. S4 and S5 also have a breadcrumb.',
+    'Undo on S5 takes the work back until it is marked.',
     'My work and Courses are tabs on every screen after S1.',
     'Sign out is in the account menu and opens S1.',
   ],

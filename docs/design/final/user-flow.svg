@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1300" viewBox="0 0 1120 1300">
+  <title>Takhti user flow: submit an assignment</title>
+  <g id="background">
+    <rect x="0" y="0" width="1120" height="1300" fill="#FFFFFF"/>
+  </g>
+  <g id="title">
+    <text x="48" y="56" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#16233B">User flow: submit an assignment</text>
+    <text x="48" y="84" font-family="Inter, Arial, sans-serif" font-size="16" fill="#4F5D75">Student, signed in, with the link to the work already copied</text>
+  </g>
+  <g id="start">
+    <rect x="500" y="112" width="120" height="44" rx="22" fill="#FFFFFF" stroke="#16233B" stroke-width="1.5"/>
+    <text x="541" y="140" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">Start</text>
+  </g>
+  <g id="S2-my-work">
+    <rect x="428" y="192" width="264" height="72" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="514.1" y="224" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S2 My work</text>
+    <text x="479.9" y="244" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">Look for the assignment</text>
+  </g>
+  <g id="decision-in-the-list">
+    <polygon points="560,300 700,360 560,420 420,360" fill="#FFFFFF" stroke="#16233B" stroke-width="1.5"/>
+    <text x="493.6" y="355" font-family="Inter, Arial, sans-serif" font-size="16" fill="#16233B">Is the assignment</text>
+    <text x="522" y="375" font-family="Inter, Arial, sans-serif" font-size="16" fill="#16233B">in the list?</text>
+  </g>
+  <g id="S3-courses">
+    <rect x="68" y="400" width="264" height="72" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="154.9" y="432" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S3 Courses</text>
+    <text x="145" y="452" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">Open the course</text>
+  </g>
+  <g id="S4-course-page">
+    <rect x="68" y="512" width="264" height="72" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="137.7" y="544" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S4 Course page</text>
+    <text x="115.1" y="564" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">Choose Submit on its row</text>
+  </g>
+  <g id="S5-paste-and-submit">
+    <rect x="428" y="500" width="264" height="96" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="500.8" y="534" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S5 Assignment</text>
+    <text x="475.1" y="554" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">Paste the link and choose</text>
+    <text x="496.9" y="574" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">Submit assignment</text>
+  </g>
+  <g id="decision-link-valid">
+    <polygon points="560,632 700,692 560,752 420,692" fill="#FFFFFF" stroke="#16233B" stroke-width="1.5"/>
+    <text x="500" y="697" font-family="Inter, Arial, sans-serif" font-size="16" fill="#16233B">Is the link valid?</text>
+  </g>
+  <g id="S5-error-link-not-valid">
+    <rect x="788" y="644" width="264" height="96" rx="4" fill="#FCEBEA" stroke="#B3261E" stroke-width="1.5"/>
+    <text x="834.4" y="678" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#B3261E">S5 Error: link not valid</text>
+    <text x="837.8" y="698" font-family="Inter, Arial, sans-serif" font-size="14" fill="#B3261E">Message under the field.</text>
+    <text x="873.3" y="718" font-family="Inter, Arial, sans-serif" font-size="14" fill="#B3261E">The text stays</text>
+  </g>
+  <g id="decision-saved">
+    <polygon points="560,812 700,872 560,932 420,872" fill="#FFFFFF" stroke="#16233B" stroke-width="1.5"/>
+    <text x="507.5" y="877" font-family="Inter, Arial, sans-serif" font-size="16" fill="#16233B">Was it saved?</text>
+  </g>
+  <g id="S5-error-connection-lost">
+    <rect x="788" y="824" width="264" height="96" rx="4" fill="#FCEBEA" stroke="#B3261E" stroke-width="1.5"/>
+    <text x="823.4" y="858" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#B3261E">S5 Error: connection lost</text>
+    <text x="871.3" y="878" font-family="Inter, Arial, sans-serif" font-size="14" fill="#B3261E">The text stays.</text>
+    <text x="861.6" y="898" font-family="Inter, Arial, sans-serif" font-size="14" fill="#B3261E">Choose Try again</text>
+  </g>
+  <g id="S5-submitted">
+    <rect x="428" y="992" width="264" height="96" rx="4" fill="#E4F4EB" stroke="#1B6640" stroke-width="1.5"/>
+    <text x="507.5" y="1026" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1B6640">S5 Submitted</text>
+    <text x="471.8" y="1046" font-family="Inter, Arial, sans-serif" font-size="14" fill="#1B6640">Shows the time, on time or</text>
+    <text x="478.5" y="1066" font-family="Inter, Arial, sans-serif" font-size="14" fill="#1B6640">late, and an Undo button</text>
+  </g>
+  <g id="S2-return">
+    <rect x="428" y="1128" width="264" height="72" rx="4" fill="#E3ECF9" stroke="#1D4FA3" stroke-width="1.5"/>
+    <text x="514.1" y="1160" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">S2 My work</text>
+    <text x="478.4" y="1180" font-family="Inter, Arial, sans-serif" font-size="14" fill="#16233B">Back link or My work tab</text>
+  </g>
+  <g id="end">
+    <rect x="500" y="1236" width="120" height="44" rx="22" fill="#FFFFFF" stroke="#16233B" stroke-width="1.5"/>
+    <text x="545.1" y="1264" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#16233B">End</text>
+  </g>
+  <g id="start-to-S2">
+    <line x1="560" y1="156" x2="560" y2="192" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="560,192 565,183 555,183" fill="#16233B"/>
+  </g>
+  <g id="S2-to-decision">
+    <line x1="560" y1="264" x2="560" y2="300" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="560,300 565,291 555,291" fill="#16233B"/>
+  </g>
+  <g id="yes-to-S5">
+    <line x1="560" y1="420" x2="560" y2="500" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="560,500 565,491 555,491" fill="#16233B"/>
+    <text x="572" y="462" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#16233B">Yes, choose Submit (Method A)</text>
+  </g>
+  <g id="no-to-S3">
+    <line x1="420" y1="360" x2="200" y2="360" stroke="#16233B" stroke-width="1.5"/>
+    <line x1="200" y1="360" x2="200" y2="400" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="200,400 205,391 195,391" fill="#16233B"/>
+    <text x="220" y="350" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#16233B">No (Method B)</text>
+  </g>
+  <g id="S3-to-S4">
+    <line x1="200" y1="472" x2="200" y2="512" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="200,512 205,503 195,503" fill="#16233B"/>
+  </g>
+  <g id="S4-to-S5">
+    <line x1="332" y1="548" x2="428" y2="548" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="428,548 419,543 419,553" fill="#16233B"/>
+  </g>
+  <g id="S5-to-link-check">
+    <line x1="560" y1="596" x2="560" y2="632" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="560,632 565,623 555,623" fill="#16233B"/>
+  </g>
+  <g id="link-not-valid">
+    <line x1="700" y1="692" x2="788" y2="692" stroke="#B3261E" stroke-width="1.5"/>
+    <polygon points="788,692 779,687 779,697" fill="#B3261E"/>
+    <text x="732" y="682" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#B3261E">No</text>
+  </g>
+  <g id="back-to-the-field">
+    <line x1="920" y1="644" x2="920" y2="548" stroke="#B3261E" stroke-width="1.5"/>
+    <line x1="920" y1="548" x2="692" y2="548" stroke="#B3261E" stroke-width="1.5"/>
+    <polygon points="692,548 701,553 701,543" fill="#B3261E"/>
+    <text x="720" y="538" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#B3261E">Correct the link</text>
+  </g>
+  <g id="link-valid">
+    <line x1="560" y1="752" x2="560" y2="812" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="560,812 565,803 555,803" fill="#16233B"/>
+    <text x="572" y="786" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#16233B">Yes</text>
+  </g>
+  <g id="not-saved">
+    <line x1="672" y1="860" x2="788" y2="860" stroke="#B3261E" stroke-width="1.5"/>
+    <polygon points="788,860 779,855 779,865" fill="#B3261E"/>
+    <text x="732" y="850" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#B3261E">No</text>
+  </g>
+  <g id="try-again">
+    <line x1="788" y1="896" x2="644" y2="896" stroke="#B3261E" stroke-width="1.5"/>
+    <polygon points="644,896 653,901 653,891" fill="#B3261E"/>
+    <text x="694" y="918" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#B3261E">Try again</text>
+  </g>
+  <g id="saved">
+    <line x1="560" y1="932" x2="560" y2="992" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="560,992 565,983 555,983" fill="#16233B"/>
+    <text x="572" y="966" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#16233B">Yes</text>
+  </g>
+  <g id="S5-to-S2">
+    <line x1="560" y1="1088" x2="560" y2="1128" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="560,1128 565,1119 555,1119" fill="#16233B"/>
+  </g>
+  <g id="S2-to-end">
+    <line x1="560" y1="1200" x2="560" y2="1236" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="560,1236 565,1227 555,1227" fill="#16233B"/>
+  </g>
+  <g id="undo">
+    <line x1="428" y1="1040" x2="380" y2="1040" stroke="#16233B" stroke-width="1.5"/>
+    <line x1="380" y1="1040" x2="380" y2="576" stroke="#16233B" stroke-width="1.5"/>
+    <line x1="380" y1="576" x2="428" y2="576" stroke="#16233B" stroke-width="1.5"/>
+    <polygon points="428,576 419,571 419,581" fill="#16233B"/>
+    <text x="262" y="800" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#16233B">Undo, until the</text>
+  </g>
+  <text x="262" y="820" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#16233B">work is marked</text>
+</svg>

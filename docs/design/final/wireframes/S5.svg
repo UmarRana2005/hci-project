@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1500" viewBox="0 0 1280 1500">
+  <title>S5 Assignment</title>
+  <g id="background">
+    <rect x="0" y="0" width="1280" height="1500" fill="#FFFFFF"/>
+  </g>
+  <g id="top-bar">
+    <rect x="0" y="0" width="1280" height="64" fill="#F2F2F2"/>
+    <line x1="0" y1="64" x2="1280" y2="64" stroke="#999999" stroke-width="1"/>
+    <text x="48" y="39" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Takhti</text>
+    <g id="tab-my-work">
+      <text x="152" y="38" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">My work</text>
+    </g>
+    <g id="tab-courses">
+      <text x="249.4" y="38" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Courses</text>
+      <rect x="249.4" y="60" width="65.6" height="4" fill="#333333"/>
+    </g>
+    <g id="account-menu">
+      <rect x="1020" y="10" width="212" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="1036" y="38" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Zoya Anjum, student</text>
+      <polyline points="1204,29 1210,35 1216,29" fill="none" stroke="#333333" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g id="breadcrumb">
+    <text x="48" y="96" font-family="Inter, Arial, sans-serif" font-size="14" text-decoration="underline" fill="#666666">Courses</text>
+    <text x="111.1" y="96" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">/</text>
+    <text x="124.2" y="96" font-family="Inter, Arial, sans-serif" font-size="14" text-decoration="underline" fill="#666666">Database Systems</text>
+    <text x="255.1" y="96" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">/</text>
+    <text x="268.2" y="96" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">Write ten SQL queries</text>
+  </g>
+  <g id="back-link">
+    <polyline points="56,121 50,127 56,133" fill="none" stroke="#333333" stroke-width="1.5"/>
+    <text x="66" y="132" font-family="Inter, Arial, sans-serif" font-size="16" text-decoration="underline" fill="#333333">Back to My work</text>
+  </g>
+  <g id="page-title">
+    <text x="48" y="176" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#333333">Write ten SQL queries</text>
+  </g>
+  <g id="due-date-and-marks">
+    <text x="48" y="208" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Due Thu 14 Jan, 11:59 pm (in 3 days)</text>
+    <text x="388" y="208" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Total marks: 20</text>
+  </g>
+  <g id="instructions">
+    <text x="48" y="256" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Instructions</text>
+    <text x="48" y="284" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Use the sample bookshop database from week 5. Write one query for each of the ten questions in the</text>
+    <text x="48" y="308" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">handout. Put each question above its query as a comment, and save all ten in one file. Share the file so</text>
+    <text x="48" y="332" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">that anyone with the link can view it.</text>
+  </g>
+  <g id="submission-panel-not-submitted">
+    <rect x="48" y="380" width="880" height="400" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+    <text x="72" y="416" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Your submission</text>
+    <text x="72" y="444" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Not submitted</text>
+    <g id="field-link-to-your-work-1">
+      <text x="72" y="482" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Link to your work</text>
+      <text x="72" y="504" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">It starts with http:// or https://, such as a Google Drive or GitHub link.</text>
+      <rect x="72" y="514" width="560" height="44" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+    </g>
+    <g id="field-note-to-your-teacher-optional--2">
+      <text x="72" y="596" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Note to your teacher (optional)</text>
+      <rect x="72" y="606" width="560" height="80" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+    </g>
+    <g id="button-submit-assignment-3">
+      <rect x="72" y="710" width="182.7" height="44" rx="4" fill="#555555"/>
+      <text x="88" y="738" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Submit assignment</text>
+    </g>
+  </g>
+  <g id="notes">
+    <line x1="932" y1="127" x2="960" y2="127" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="968" y="132" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">Names the screen the student came</text>
+    <text x="968" y="152" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">from. If the page was opened directly it</text>
+    <text x="968" y="172" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">says "Back to Database Systems".</text>
+    <line x1="932" y1="411" x2="960" y2="411" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="968" y="416" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">Only this panel changes with the state.</text>
+    <text x="968" y="436" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">The other states are drawn below.</text>
+    <line x1="932" y1="535" x2="960" y2="535" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="968" y="540" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">An error message sits directly under</text>
+    <text x="968" y="560" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">this field.</text>
+  </g>
+  <g id="other-states-title">
+    <line x1="48" y1="820" x2="1232" y2="820" stroke="#999999" stroke-width="1"/>
+    <text x="48" y="860" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">S5 Assignment: other states of the submission panel</text>
+  </g>
+  <g id="panel-submitted-on-time">
+    <text x="48" y="898" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">Submitted on time</text>
+    <rect x="48" y="908" width="580" height="236" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+    <text x="72" y="944" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Your submission</text>
+    <text x="72" y="974" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Submitted, on time</text>
+    <text x="248" y="974" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Wed 13 Jan, 6:40 pm</text>
+    <text x="72" y="1008" font-family="Inter, Arial, sans-serif" font-size="16" text-decoration="underline" fill="#333333">https://example.com/zoya/sql-queries</text>
+    <text x="72" y="1030" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">Opens in a new tab</text>
+    <g id="button-undo-4">
+      <rect x="72" y="1052" width="72.8" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="88" y="1080" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Undo</text>
+    </g>
+    <g id="button-replace-link-5">
+      <rect x="156.8" y="1052" width="123.2" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="172.8" y="1080" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Replace link</text>
+    </g>
+    <text x="72" y="1122" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">You can undo or replace your work until your teacher marks it.</text>
+  </g>
+  <g id="panel-submitted-late">
+    <text x="652" y="898" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">Submitted late</text>
+    <rect x="652" y="908" width="580" height="236" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+    <text x="676" y="944" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Your submission</text>
+    <text x="676" y="974" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Submitted, late</text>
+    <text x="852" y="974" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Fri 15 Jan, 9:12 am</text>
+    <text x="676" y="1008" font-family="Inter, Arial, sans-serif" font-size="16" text-decoration="underline" fill="#333333">https://example.com/zoya/sql-queries</text>
+    <text x="676" y="1030" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">Opens in a new tab</text>
+    <g id="button-undo-6">
+      <rect x="676" y="1052" width="72.8" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="692" y="1080" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Undo</text>
+    </g>
+    <g id="button-replace-link-7">
+      <rect x="760.8" y="1052" width="123.2" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="776.8" y="1080" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Replace link</text>
+    </g>
+    <text x="676" y="1122" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">You can undo or replace your work until your teacher marks it.</text>
+  </g>
+  <g id="panel-marked">
+    <text x="48" y="1186" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">Marked</text>
+    <rect x="48" y="1196" width="580" height="256" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+    <text x="72" y="1232" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Your submission</text>
+    <text x="72" y="1262" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Marked, 17 out of 20</text>
+    <text x="72" y="1296" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Teacher's comment</text>
+    <text x="72" y="1320" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Queries 1 to 8 are correct. Check the join in query 9, which repeats</text>
+    <text x="72" y="1344" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">some rows.</text>
+    <text x="72" y="1392" font-family="Inter, Arial, sans-serif" font-size="16" text-decoration="underline" fill="#333333">https://example.com/zoya/sql-queries</text>
+    <text x="72" y="1414" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">Opens in a new tab</text>
+  </g>
+  <g id="panel-after-undo">
+    <text x="652" y="1186" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">After Undo</text>
+    <rect x="652" y="1196" width="580" height="256" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+    <text x="676" y="1232" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Your submission</text>
+    <text x="676" y="1262" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Undone. Your work is not submitted now. Your link is still in the</text>
+    <text x="676" y="1284" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">form.</text>
+    <text x="676" y="1318" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Not submitted</text>
+    <g id="field-link-to-your-work-8">
+      <text x="676" y="1346" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Link to your work</text>
+      <rect x="676" y="1356" width="400" height="44" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+      <text x="688" y="1383" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">https://example.com/zoya/sql-queries</text>
+    </g>
+    <text x="676" y="1426" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">Note and Submit assignment follow, as above.</text>
+  </g>
+</svg>
