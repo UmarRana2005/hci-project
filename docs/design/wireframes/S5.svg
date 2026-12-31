@@ -50,7 +50,7 @@
     <text x="72" y="444" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Not submitted</text>
     <g id="field-link-to-your-work-1">
       <text x="72" y="482" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Link to your work</text>
-      <text x="72" y="504" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">Paste a web address that starts with http:// or https://, such as a Google Drive or GitHub link.</text>
+      <text x="72" y="504" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">It starts with http:// or https://, such as a Google Drive or GitHub link.</text>
       <rect x="72" y="514" width="560" height="44" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
     </g>
     <g id="field-note-to-your-teacher-optional--2">

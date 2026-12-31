@@ -58,8 +58,8 @@
       <rect x="72" y="548" width="96" height="44" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
       <text x="180" y="576" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">out of 20</text>
     </g>
-    <g id="field-comment-2">
-      <text x="72" y="630" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Comment</text>
+    <g id="field-comment-optional--2">
+      <text x="72" y="630" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Comment (optional)</text>
       <rect x="72" y="640" width="560" height="96" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
     </g>
     <g id="button-save-and-open-next-3">
