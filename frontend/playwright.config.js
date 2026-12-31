@@ -16,7 +16,7 @@ export default defineConfig({
     timeout: 60_000,
   },
   projects: [
-    { name: 'navigation', testMatch: /[\\/](navigation|main-task)\.spec\.js/ },
+    { name: 'navigation', testMatch: /[\\/](navigation|main-task|standards)\.spec\.js/ },
     { name: 'pictures', testMatch: /pictures\.spec\.js$/ },
   ],
 });
