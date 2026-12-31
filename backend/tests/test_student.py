@@ -35,6 +35,11 @@ def test_course_page_groups_the_work(sign_in, ids):
     assert titles(page["marked"]) == ["Draw an ER diagram for a library"]
 
 
+def test_a_course_can_have_no_assignments(sign_in, ids):
+    page = sign_in("Danish Latif").get(f"/api/courses/{ids.course('Discrete Mathematics')}").json()
+    assert page["toDo"] == page["submitted"] == page["marked"] == []
+
+
 # F3
 
 def test_enrol_and_undo(sign_in, ids):

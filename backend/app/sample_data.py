@@ -32,9 +32,9 @@ COURSES = [
     ("Technical Writing", "Waqas Mirza", 8,
      ["Zoya", "Hamdan", "Areesha", "Mahnoor", "Rameen"],
      "Write reports, instructions and emails that people understand."),
-    ("Discrete Mathematics", "Waqas Mirza", 5,  # this course is full
+    ("Discrete Mathematics", "Waqas Mirza", 5,  # full, and it has no assignments yet
      ["Hamdan", "Areesha", "Danish", "Mahnoor", "Saad"],
-     "Logic, counting and graphs for computer science."),
+     "Logic, counting and graphs. Starts next month."),
 ]
 
 # course, title, due in how many days, total marks, instructions
@@ -71,15 +71,12 @@ ASSIGNMENTS = [
     ("Technical Writing", "Describe a process in steps", 6, 15,
      "Pick a task you know well, such as registering for an exam. Write numbered steps that a "
      "beginner can follow without help. Ask one person to try them, and add what you learned."),
-    ("Discrete Mathematics", "Truth tables and proofs", -10, 20,
-     "Answer questions 1 to 8 from chapter 1. Show the full truth table for each statement. Write "
-     "a short proof for questions 7 and 8."),
-    ("Discrete Mathematics", "Counting problems", -2, 20,
-     "Solve the ten counting problems on the sheet. State which rule you use for each one before "
-     "you calculate."),
-    ("Discrete Mathematics", "Graphs in a bus network", 10, 20,
-     "Draw the campus bus routes as a graph. Find out if a bus can use every road exactly once, "
-     "and explain how you know."),
+    ("Technical Writing", "Write a polite request", 12, 10,
+     "Write an email that asks your department for a room for a study group. Keep it under 120 "
+     "words. Say what you need, when, and what the reader has to do."),
+    ("Web Programming", "Make a page work with the keyboard", 9, 15,
+     "Take your contact form and use it without a mouse. Fix everything that you cannot reach or "
+     "cannot see. List each problem and how you solved it."),
 ]
 
 # assignment, student, submitted how many days ago, mark, comment, marked how many days ago, note
@@ -114,16 +111,6 @@ SUBMISSIONS = [
     ("Edit a confusing notice", "Areesha", 5, 9, "Good notes on every change.", 1, ""),
     ("Edit a confusing notice", "Mahnoor", 2, 7, "Late. The new version is clear.", 1, ""),
     ("Edit a confusing notice", "Rameen", 3, 8, "Good. Put the date first.", 1, ""),
-    ("Truth tables and proofs", "Hamdan", 11, 15, "Question 8 needs one more step.", 6, ""),
-    ("Truth tables and proofs", "Areesha", 12, 20, "All correct.", 6, ""),
-    ("Truth tables and proofs", "Danish", 11, 16, "Check the last row in question 5.", 6, ""),
-    ("Truth tables and proofs", "Mahnoor", 10, 17, "Good proofs.", 6, ""),
-    ("Truth tables and proofs", "Saad", 10, 13, "The tables are right. The proofs are too short.", 6, ""),
-    ("Counting problems", "Hamdan", 3, 16, "Good. Two answers count some cases twice.", 1, ""),
-    ("Counting problems", "Areesha", 4, 19, "Very clear working.", 1, ""),
-    ("Counting problems", "Danish", 3, 17, "Good choice of rules.", 1, ""),
-    ("Counting problems", "Mahnoor", 2, 15, "Name the rule before you use it.", 1, ""),
-    ("Counting problems", "Saad", 2, 14, "Look at problems 6 and 9 again.", 1, ""),
 ]
 
 
