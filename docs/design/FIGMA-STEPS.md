@@ -32,6 +32,16 @@ The brief asks for the wireframes, site map and user flow in Figma or Canva, eve
 3. Place, name and check them as in steps 4 to 8 above.
 4. Choose **Share**, set the access to **anyone with the link** and **can view**, and test the link in a private window.
 
-## After Phase 3
+## After Phase 3: what changed
 
-The interface changes in Phase 3, so some of these drawings will be out of date. You will get a list of what to change. Update the file before you submit the link.
+The files in this folder show the first version. These five drawings no longer match the final site. Corrected copies are in the folder `final/`, so use those for the final design.
+
+| Drawing | What changed | Corrected file |
+| --- | --- | --- |
+| Site map | The shortcut from S2 to S5 is "Submit, or the title". The submit dialog is gone | `final/site-map.svg` |
+| User flow | No dialog. Submit on the row, and Undo from Submitted back to the form | `final/user-flow.svg` |
+| S2 My work | Submit button on Overdue and Due in the next 7 days | `final/wireframes/S2.svg` |
+| S4 Course page | Submit button on To do | `final/wireframes/S4.svg` |
+| S5 Assignment | Undo beside Replace link. The dialog is replaced by the "After Undo" state | `final/wireframes/S5.svg` |
+
+S1, S3, S6, S7 and S8 did not change. The navigation table changed from 65 to 68 rows, so take new screenshots of it.

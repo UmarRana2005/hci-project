@@ -41,6 +41,6 @@ Sign out (part of F1) is in the account menu on every screen after S1.
 - Students submit a link, not a file. The link must start with `http://` or `https://`. The browser and the back end both check this.
 - Work is due at 11:59 pm on the due date.
 - Late work is accepted and labelled "Late".
-- A student can undo or replace a submission until the teacher marks it. The first version of the interface shows only Replace link.
+- A student can undo or replace a submission until the teacher marks it.
 - Replacing a submission gives it a new submitted time, so work replaced after the due date becomes late.
 - A teacher can change a mark after saving it.

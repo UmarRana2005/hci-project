@@ -8,14 +8,14 @@ This is the picture of Takhti that a user should have in mind: *courses contain 
 | --- | --- | --- | --- |
 | Course | Title, teacher, places left, its assignments | Search, enrol, undo enrolment, open | Open its class register |
 | Assignment | Title, instructions, due date, total marks | Open, read | Set, see who has submitted |
-| Submission | Link, note, submitted time, on time or late | Submit, replace, open own link | Open the student's link |
+| Submission | Link, note, submitted time, on time or late | Submit, undo, replace, open own link | Open the student's link |
 | Mark | Mark out of the total, comment | Read | Save, change |
 
 How the objects connect:
 
 - One teacher has many courses. One course has many assignments.
 - A student enrols in many courses.
-- A student has one submission for each assignment. Replacing the link changes that submission and does not add a second one.
+- A student has one submission for each assignment. Replacing the link changes that submission and does not add a second one. Undo removes it.
 - A submission has no mark until the teacher saves one.
 
 ## The states of an assignment for a student
@@ -23,8 +23,8 @@ How the objects connect:
 | State | Meaning | What the student can do |
 | --- | --- | --- |
 | Not submitted | Nothing sent yet. Called Overdue after the due date | Submit |
-| Submitted, on time | Sent before the due date passed | Replace the link |
-| Submitted, late | Sent after the due date. Still accepted | Replace the link |
+| Submitted, on time | Sent before the due date passed | Undo, or replace the link |
+| Submitted, late | Sent after the due date. Still accepted | Undo, or replace the link |
 | Marked | The teacher has saved a mark | Read the mark and comment |
 
 The words are the same on every screen, so "Submit assignment" leads to "Submitted" and "Save mark" leads to "Marked".

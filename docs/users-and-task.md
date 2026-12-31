@@ -48,11 +48,11 @@ This is the most important task because every student repeats it for every assig
 3. Find the assignment
    - 3.1 From My work (Method A)
      - 3.1.1 Look in Overdue and Due in the next 7 days
-     - 3.1.2 Choose the assignment title
+     - 3.1.2 Choose Submit on its row, or the title to read it first
    - 3.2 Through Courses (Method B)
      - 3.2.1 Choose the Courses tab (S3)
      - 3.2.2 Find the course and choose Open course (S4)
-     - 3.2.3 Look in To do and choose the assignment title
+     - 3.2.3 Look in To do and choose Submit on its row, or the title to read it first
 4. Check that it is the right one (S5)
    - 4.1 Read the title and instructions
    - 4.2 Read the due date and total marks
@@ -62,21 +62,21 @@ This is the most important task because every student repeats it for every assig
    - 5.3 Write a note to the teacher
    - 5.4 Choose Submit assignment
    - 5.5 Correct the link
-   - 5.6 Choose Submit in the dialog
-   - 5.7 Choose Try again
+   - 5.6 Choose Try again
 6. Check the result (S5)
    - 6.1 Read Submitted and the time
    - 6.2 Read On time or Late
-   - 6.3 Go back to My work
+   - 6.3 Choose Undo to correct a mistake
+   - 6.4 Go back to My work
 
 **Plans** (the order of the steps)
 
-- **Plan 0:** do 1, 2, 3, 4, 5, 6 in order. Skip 2.2 and 2.3 if already signed in. Skip 4 if the student already knows the assignment.
+- **Plan 0:** do 1, 2, 3, 4, 5, 6 in order. Skip 2.2 and 2.3 if already signed in. Skip 4 if the student already knows the assignment and chose Submit.
 - **Plan 3:** do 3.1. If the assignment is not in the list, because it is due later, do 3.2.
-- **Plan 5:** do 5.1, 5.2, 5.4. Do 5.3 before 5.4 only if there is something to say. If the link is not valid, do 5.5 and then 5.4 again. If the link is valid, do 5.6. If the connection is lost, do 5.7.
-- **Plan 6:** do 6.1 and 6.2, then 6.3.
+- **Plan 5:** do 5.2, then 5.4. Do 5.1 first only if S5 was opened through the title, because Submit puts the cursor in the field. Do 5.3 before 5.4 only if there is something to say. If the link is not valid, do 5.5 and then 5.4 again. If the connection is lost, do 5.6.
+- **Plan 6:** do 6.1 and 6.2, then 6.4. If something is wrong, do 6.3 and then 5 again.
 
-Step 5.6 belongs to the first version of the interface only.
+This is the final version. In the first version the student always did 5.1, and after 5.4 also chose Submit in a dialog. There was no Undo.
 
 ## Where the task is done
 
@@ -100,7 +100,7 @@ These are also assumptions to check.
 | Task | Submit an assignment, starting on S2 My work |
 | Measured | Time from the start on S2 until S5 shows Submitted |
 | Target | 10 seconds or less |
-| How it is checked | Keystroke-Level Model, in the GOMS evaluation |
+| How it is checked | Keystroke-Level Model, in the [GOMS evaluation](goms.md). Result: met from My work (7.66 s), not met through Courses (13.96 s) |
 
 **UG2, success for a new student**
 

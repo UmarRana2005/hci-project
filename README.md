@@ -127,7 +127,22 @@ npx playwright install chromium   # once
 npm test
 ```
 
-The browser tests start their own servers and use their own data. They walk through every row of `docs/navigation-table.json`. `npm run pictures` takes the screenshots in `docs/screenshots/` again.
+The browser tests start their own servers and use their own data. They walk through every row of `docs/navigation-table.json`, do the main task in both ways, and measure text contrast and keyboard use on every screen.
+
+`npm run pictures` takes the pictures in `docs/screenshots/after/`, `states/` and `navigation/` again. The pictures in `before/` show the first version, which has the git tag `v1-before`.
+
+## Documents
+
+| File | What it holds |
+| --- | --- |
+| `docs/report-notes.md` | Notes for all 11 sections of the report. Start here |
+| `docs/backend-summary.md` | Functions F1 to F7, roles and rules |
+| `docs/users-and-task.md` | User profiles, persona, task analysis, usability goals |
+| `docs/conceptual-model.md` | Objects, actions and the register metaphor |
+| `docs/navigation-type.md`, `docs/navigation-table.md` | Why a top bar, and every control in the site |
+| `docs/goms.md` | GOMS evaluation, before and after |
+| `docs/design-standards.md` | Colours, type, spacing, measured results, design principles |
+| `docs/design/` | Site map, user flow and wireframes. `final/` holds the ones that changed |
 
 ## Folders
 
