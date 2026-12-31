@@ -1,4 +1,4 @@
-import { formatDay, relativeDay } from '../dates.js';
+import { dayParts, relativeDay } from '../dates.js';
 
 // The register is a list with a date margin, one unbroken line and ruled rows.
 // It is used on S2, S4, S6 and S7.
@@ -19,12 +19,15 @@ export function RegisterGroup({ title, emptyText, children }) {
 // dateMeaning is read by screen readers, for example "Due".
 // children is what opens below the row (the students on S7).
 export function RegisterRow({ date, dateMeaning, title, details, end, children }) {
+  const [weekday, day] = dayParts(date);
   return (
     <li className="register-row">
       <div className="register-line">
         <p className="register-date">
           <span className="hidden-text">{dateMeaning} </span>
-          <strong>{formatDay(date)}</strong>
+          <strong>
+            {weekday} <span className="keep-together">{day}</span>
+          </strong>
           <span className="soft">{relativeDay(date)}</span>
         </p>
         <div className="register-main">

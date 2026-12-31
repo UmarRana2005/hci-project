@@ -51,7 +51,7 @@ export function S5Assignment() {
             >
               {assignment.title}
             </PageTitle>
-            <section>
+            <section className="instructions">
               <h2>Instructions</h2>
               <p className="typed-text">{assignment.instructions || 'Your teacher gave no instructions.'}</p>
             </section>
@@ -208,7 +208,7 @@ function SubmitForm({ assignment, onSaved, onKeep }) {
       <Field
         id="link"
         label="Link to your work"
-        hint="Paste a web address that starts with http:// or https://, such as a Google Drive or GitHub link."
+        hint="It starts with http:// or https://, such as a Google Drive or GitHub link."
         type="url"
         autoComplete="off"
         inputRef={linkField}

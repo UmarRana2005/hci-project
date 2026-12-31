@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { ChevronLeft } from 'lucide-react';
 
-// The title of a screen. It moves the keyboard and screen reader to the new page.
+// The title of a screen. After a move inside the site it takes the focus, so that
+// a screen reader starts reading at the new page and not where the old link was.
 export function PageTitle({ children, below, button }) {
   const heading = useRef(null);
+  const isFirstPage = useLocation().key === 'default'; // the site was just opened
   const text = String(children);
 
   useEffect(() => {
@@ -12,8 +14,8 @@ export function PageTitle({ children, below, button }) {
   }, [text]);
 
   useEffect(() => {
-    heading.current.focus({ preventScroll: true });
-  }, []);
+    if (!isFirstPage) heading.current.focus({ preventScroll: true });
+  }, [isFirstPage]);
 
   return (
     <div className="page-title page-title-with-button">

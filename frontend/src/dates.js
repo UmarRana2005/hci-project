@@ -9,10 +9,15 @@ function toDay(text) {
   return new Date(year, month - 1, day);
 }
 
+// ["Thu", "14 Jan"]
+export function dayParts(text) {
+  const day = toDay(text);
+  return [DAYS[day.getDay()], `${day.getDate()} ${MONTHS[day.getMonth()]}`];
+}
+
 // "Thu 14 Jan"
 export function formatDay(text) {
-  const day = toDay(text);
-  return `${DAYS[day.getDay()]} ${day.getDate()} ${MONTHS[day.getMonth()]}`;
+  return dayParts(text).join(' ');
 }
 
 // "Thu 14 Jan, 6:40 pm"

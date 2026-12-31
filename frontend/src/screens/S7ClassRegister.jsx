@@ -112,7 +112,7 @@ function AssignmentWithStudents({ assignment, courseId, isOpen, onToggle }) {
             <li key={student.id}>
               <span>{student.name}</span>
               <span>
-                <WorkStatus submission={student.submission} assignment={assignment} />
+                <WorkStatus submission={student.submission} assignment={assignment} forTeacher />
               </span>
               {student.submission && (
                 <Link

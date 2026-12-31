@@ -1,10 +1,11 @@
 import { isPast } from '../dates.js';
 
 // The state of a piece of work, always as a word and never as colour alone.
-export function WorkStatus({ submission, assignment }) {
+// Teachers read "Not submitted, overdue", because they look at other people's work.
+export function WorkStatus({ submission, assignment, forTeacher = false }) {
   if (!submission) {
     return isPast(assignment.dueDate) ? (
-      <span className="status status-red">Overdue</span>
+      <span className="status status-red">{forTeacher ? 'Not submitted, overdue' : 'Overdue'}</span>
     ) : (
       <span className="status">Not submitted</span>
     );
