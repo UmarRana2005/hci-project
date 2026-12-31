@@ -1,0 +1,350 @@
+{
+  "about": "Every tab, button, link and menu item in Takhti. docs/navigation-table.md is made from this file. Text in [square brackets] changes with the data, for example [course title].",
+  "version": "First version (Phase 2)",
+  "screens": [
+    { "id": "S1", "name": "Sign in", "route": "/sign-in", "role": "everyone" },
+    { "id": "S2", "name": "My work", "route": "/my-work", "role": "student" },
+    { "id": "S3", "name": "Courses", "route": "/courses", "role": "student" },
+    { "id": "S4", "name": "Course page", "route": "/courses/:courseId", "role": "student" },
+    { "id": "S5", "name": "Assignment", "route": "/assignments/:assignmentId", "role": "student" },
+    { "id": "S6", "name": "To mark", "route": "/teaching", "role": "teacher" },
+    { "id": "S7", "name": "Class register", "route": "/teaching/courses/:courseId", "role": "teacher" },
+    { "id": "S8", "name": "Mark submission", "route": "/teaching/submissions/:submissionId", "role": "teacher" }
+  ],
+  "rows": [
+    {
+      "id": "N01", "screens": ["S2", "S3", "S4", "S5"], "label": "My work", "type": "tab", "target": "S2",
+      "result": "Opens My work",
+      "condition": "Student", "wayBack": "Browser Back, or the Courses tab"
+    },
+    {
+      "id": "N02", "screens": ["S2", "S3", "S4", "S5"], "label": "Courses", "type": "tab", "target": "S3",
+      "result": "Opens Courses",
+      "condition": "Student", "wayBack": "Browser Back, or the My work tab"
+    },
+    {
+      "id": "N03", "screens": ["S6", "S7", "S8"], "label": "To mark", "type": "tab", "target": "S6",
+      "result": "Opens To mark",
+      "condition": "Teacher", "wayBack": "Browser Back, or a course tab"
+    },
+    {
+      "id": "N04", "screens": ["S6", "S7", "S8"], "label": "[course title]", "type": "tab", "target": "S7",
+      "result": "Opens the Class register of that course",
+      "condition": "Teacher. One tab for each of their courses", "wayBack": "Browser Back, or the To mark tab"
+    },
+    {
+      "id": "N05", "screens": ["S2", "S3", "S4", "S5", "S6", "S7", "S8"], "label": "[name], [role]", "type": "button", "target": "same screen",
+      "result": "Opens the account menu",
+      "condition": "Signed in", "wayBack": "Press Escape, or click outside the menu"
+    },
+    {
+      "id": "N06", "screens": ["S2", "S3", "S4", "S5", "S6", "S7", "S8"], "label": "Sign out", "type": "menu item", "target": "S1",
+      "result": "Signs out and opens Sign in",
+      "condition": "Account menu is open", "wayBack": "Sign in again"
+    },
+    {
+      "id": "N07", "screens": ["S2", "S3", "S4", "S5", "S6", "S7", "S8"], "label": "Skip to main content", "type": "link", "target": "same screen",
+      "result": "Moves the keyboard past the top bar",
+      "condition": "Shown only when reached with the Tab key", "wayBack": "Shift and Tab"
+    },
+    {
+      "id": "N08", "screens": ["S2", "S3", "S4", "S5", "S6", "S7", "S8"], "label": "Try again", "type": "button", "target": "same screen",
+      "result": "Loads the screen again",
+      "condition": "The screen could not load", "wayBack": "The tabs stay in place"
+    },
+    {
+      "id": "N09", "screens": ["S1", "S3", "S5", "S7", "S8"], "label": "Try again", "type": "button", "target": "same screen",
+      "result": "Sends the same details again. Nothing typed is lost",
+      "condition": "Connection was lost while sending", "wayBack": "Stays on the same screen"
+    },
+
+    {
+      "id": "N10", "screens": ["S1"], "label": "Sign in", "type": "button", "target": "S2",
+      "result": "Opens the student's home screen",
+      "condition": "Details are right, user is a student", "wayBack": "Account menu, Sign out"
+    },
+    {
+      "id": "N11", "screens": ["S1"], "label": "Sign in", "type": "button", "target": "S6",
+      "result": "Opens the teacher's home screen",
+      "condition": "Details are right, user is a teacher", "wayBack": "Account menu, Sign out"
+    },
+    {
+      "id": "N12", "screens": ["S1"], "label": "Sign in", "type": "button", "target": "page first asked for",
+      "result": "Opens the page the user wanted before signing in",
+      "condition": "Details are right, user was sent here from another address", "wayBack": "Account menu, Sign out"
+    },
+    {
+      "id": "N13", "screens": ["S1"], "label": "Sign in", "type": "button", "target": "S1",
+      "result": "Keeps the email and explains what to do",
+      "condition": "Error: wrong email or password", "wayBack": "Stays on the same screen"
+    },
+    {
+      "id": "N14", "screens": ["S1"], "label": "[demo account name]", "type": "button", "target": "S1",
+      "result": "Fills in that account's email and password",
+      "condition": "None", "wayBack": "Choose another account, or type over the fields"
+    },
+
+    {
+      "id": "N15", "screens": ["S2"], "label": "[assignment title]", "type": "link", "target": "S5",
+      "result": "Opens the assignment",
+      "condition": "Row is in Overdue, Due in the next 7 days or Recently marked", "wayBack": "Back to My work"
+    },
+    {
+      "id": "N16", "screens": ["S2"], "label": "See all your courses", "type": "link", "target": "S3",
+      "result": "Opens Courses",
+      "condition": "Student has at least one course", "wayBack": "My work tab"
+    },
+    {
+      "id": "N17", "screens": ["S2"], "label": "Go to Courses", "type": "button", "target": "S3",
+      "result": "Opens Courses",
+      "condition": "Student has no courses yet", "wayBack": "My work tab"
+    },
+
+    {
+      "id": "N18", "screens": ["S3"], "label": "Open course", "type": "button", "target": "S4",
+      "result": "Opens the course page",
+      "condition": "Student is enrolled in the course", "wayBack": "Back to Courses"
+    },
+    {
+      "id": "N19", "screens": ["S3"], "label": "Enrol", "type": "button", "target": "S3",
+      "result": "Enrols the student. The button changes to Open course and Undo appears",
+      "condition": "Course has a free place", "wayBack": "Undo"
+    },
+    {
+      "id": "N20", "screens": ["S3"], "label": "Enrol", "type": "button", "target": "S3",
+      "result": "Says the course is full. The row changes to Full",
+      "condition": "Error: the last place was taken while the page was open", "wayBack": "Stays on the same screen"
+    },
+    {
+      "id": "N21", "screens": ["S3"], "label": "Undo", "type": "button", "target": "S3",
+      "result": "Removes the enrolment. The button changes back to Enrol",
+      "condition": "Student has just enrolled", "wayBack": "Enrol"
+    },
+    {
+      "id": "N22", "screens": ["S3"], "label": "Clear search", "type": "button", "target": "S3",
+      "result": "Shows every course again",
+      "condition": "Search found nothing", "wayBack": "Type the search again"
+    },
+
+    {
+      "id": "N23", "screens": ["S4"], "label": "Back to Courses", "type": "link", "target": "S3",
+      "result": "Opens Courses",
+      "condition": "None", "wayBack": "Open course"
+    },
+    {
+      "id": "N24", "screens": ["S4"], "label": "Courses", "type": "link", "target": "S3",
+      "result": "Breadcrumb. Opens Courses",
+      "condition": "None", "wayBack": "Open course"
+    },
+    {
+      "id": "N25", "screens": ["S4"], "label": "[assignment title]", "type": "link", "target": "S5",
+      "result": "Opens the assignment",
+      "condition": "Row is in To do, Submitted or Marked", "wayBack": "Back to [course title]"
+    },
+
+    {
+      "id": "N26", "screens": ["S5"], "label": "Back to My work", "type": "link", "target": "S2",
+      "result": "Returns to My work",
+      "condition": "Student came from S2", "wayBack": "[assignment title]"
+    },
+    {
+      "id": "N27", "screens": ["S5"], "label": "Back to [course title]", "type": "link", "target": "S4",
+      "result": "Returns to the course page",
+      "condition": "Student came from S4, or opened the address directly", "wayBack": "[assignment title]"
+    },
+    {
+      "id": "N28", "screens": ["S5"], "label": "Courses", "type": "link", "target": "S3",
+      "result": "Breadcrumb. Opens Courses",
+      "condition": "None", "wayBack": "Browser Back"
+    },
+    {
+      "id": "N29", "screens": ["S5"], "label": "[course title]", "type": "link", "target": "S4",
+      "result": "Breadcrumb. Opens the course page",
+      "condition": "None", "wayBack": "[assignment title]"
+    },
+    {
+      "id": "N30", "screens": ["S5"], "label": "Submit assignment", "type": "button", "target": "S5",
+      "result": "Opens the dialog \"Submit this assignment?\"",
+      "condition": "Link is valid", "wayBack": "Cancel"
+    },
+    {
+      "id": "N31", "screens": ["S5"], "label": "Submit assignment", "type": "button", "target": "S5",
+      "result": "Shows a message under the field and keeps the text",
+      "condition": "Error: link is empty or not valid", "wayBack": "Stays on the same screen"
+    },
+    {
+      "id": "N32", "screens": ["S5"], "label": "Submit", "type": "button", "target": "S5",
+      "result": "Saves the work and shows Submitted with the time, on time or late",
+      "condition": "Dialog is open, connection works", "wayBack": "Replace link. To leave, use the Back link or a tab"
+    },
+    {
+      "id": "N33", "screens": ["S5"], "label": "Submit", "type": "button", "target": "S5",
+      "result": "Says the connection was lost, keeps the text and offers Try again",
+      "condition": "Error: dialog is open, connection is lost", "wayBack": "Try again"
+    },
+    {
+      "id": "N34", "screens": ["S5"], "label": "Cancel", "type": "button", "target": "S5",
+      "result": "Closes the dialog and keeps the text",
+      "condition": "Submit dialog is open", "wayBack": "Submit assignment"
+    },
+    {
+      "id": "N35", "screens": ["S5"], "label": "Replace link", "type": "button", "target": "S5",
+      "result": "Shows the form again with the current link in it",
+      "condition": "Work is submitted and not marked yet", "wayBack": "Keep current link"
+    },
+    {
+      "id": "N36", "screens": ["S5"], "label": "Keep current link", "type": "button", "target": "S5",
+      "result": "Closes the form. The submission does not change",
+      "condition": "Student chose Replace link", "wayBack": "Replace link"
+    },
+    {
+      "id": "N37", "screens": ["S5"], "label": "[submitted link]", "type": "link", "target": "outside Takhti",
+      "result": "Opens the student's own work in a new tab, and says so",
+      "condition": "Work is submitted or marked", "wayBack": "Close the new tab"
+    },
+    {
+      "id": "N38", "screens": ["S5"], "label": "Keep editing", "type": "button", "target": "S5",
+      "result": "Closes the dialog and keeps the text",
+      "condition": "Student tried to leave with an unsent link or note", "wayBack": "Stays on the same screen"
+    },
+    {
+      "id": "N39", "screens": ["S5"], "label": "Discard", "type": "button", "target": "screen the user chose",
+      "result": "Drops the unsent text and leaves",
+      "condition": "Student tried to leave with an unsent link or note", "wayBack": "Browser Back"
+    },
+
+    {
+      "id": "N40", "screens": ["S6"], "label": "Mark", "type": "button", "target": "S8",
+      "result": "Opens the submission",
+      "condition": "At least one submission is waiting", "wayBack": "Back to To mark"
+    },
+    {
+      "id": "N41", "screens": ["S6"], "label": "[course title]", "type": "link", "target": "S7",
+      "result": "Opens the Class register of that course",
+      "condition": "Nothing is waiting to be marked", "wayBack": "To mark tab"
+    },
+
+    {
+      "id": "N42", "screens": ["S7"], "label": "To mark", "type": "link", "target": "S6",
+      "result": "Breadcrumb. Opens To mark",
+      "condition": "None", "wayBack": "Course tab"
+    },
+    {
+      "id": "N43", "screens": ["S7"], "label": "Show students", "type": "button", "target": "S7",
+      "result": "Opens the row in place and lists every student",
+      "condition": "Row is closed", "wayBack": "Hide students"
+    },
+    {
+      "id": "N44", "screens": ["S7"], "label": "Hide students", "type": "button", "target": "S7",
+      "result": "Closes the row",
+      "condition": "Row is open", "wayBack": "Show students"
+    },
+    {
+      "id": "N45", "screens": ["S7"], "label": "Mark", "type": "button", "target": "S8",
+      "result": "Opens the submission",
+      "condition": "Row is open, student has submitted, not marked yet", "wayBack": "Back to [course title]"
+    },
+    {
+      "id": "N46", "screens": ["S7"], "label": "Change mark", "type": "button", "target": "S8",
+      "result": "Opens the submission with its mark filled in",
+      "condition": "Row is open, submission is already marked", "wayBack": "Back to [course title]"
+    },
+    {
+      "id": "N47", "screens": ["S7"], "label": "Set an assignment", "type": "button", "target": "S7",
+      "result": "Opens the dialog \"Set an assignment\"",
+      "condition": "None", "wayBack": "Cancel"
+    },
+    {
+      "id": "N48", "screens": ["S7"], "label": "Set assignment", "type": "button", "target": "S7",
+      "result": "Saves the assignment, closes the dialog and shows the new row",
+      "condition": "Dialog is open, all details are right", "wayBack": "Stays on the same screen"
+    },
+    {
+      "id": "N49", "screens": ["S7"], "label": "Set assignment", "type": "button", "target": "S7",
+      "result": "Shows a message under each wrong field and keeps the text",
+      "condition": "Error: title is missing, or due date is in the past", "wayBack": "Stays in the dialog"
+    },
+    {
+      "id": "N50", "screens": ["S7"], "label": "Cancel", "type": "button", "target": "S7",
+      "result": "Closes the dialog. Asks first if there is unsaved text",
+      "condition": "Set an assignment dialog is open", "wayBack": "Set an assignment"
+    },
+    {
+      "id": "N51", "screens": ["S7"], "label": "Keep editing", "type": "button", "target": "S7",
+      "result": "Returns to the dialog and keeps the text",
+      "condition": "Teacher tried to leave the dialog with unsaved text", "wayBack": "Stays in the dialog"
+    },
+    {
+      "id": "N52", "screens": ["S7"], "label": "Discard", "type": "button", "target": "S7",
+      "result": "Drops the text and closes the dialog",
+      "condition": "Teacher tried to leave the dialog with unsaved text", "wayBack": "Set an assignment"
+    },
+
+    {
+      "id": "N53", "screens": ["S8"], "label": "Back to To mark", "type": "link", "target": "S6",
+      "result": "Returns to To mark",
+      "condition": "Teacher came from S6, or opened the address directly", "wayBack": "Mark"
+    },
+    {
+      "id": "N54", "screens": ["S8"], "label": "Back to [course title]", "type": "link", "target": "S7",
+      "result": "Returns to the Class register",
+      "condition": "Teacher came from S7", "wayBack": "Mark or Change mark"
+    },
+    {
+      "id": "N55", "screens": ["S8"], "label": "To mark", "type": "link", "target": "S6",
+      "result": "Breadcrumb. Opens To mark",
+      "condition": "None", "wayBack": "Browser Back"
+    },
+    {
+      "id": "N56", "screens": ["S8"], "label": "[course title]", "type": "link", "target": "S7",
+      "result": "Breadcrumb. Opens the Class register",
+      "condition": "None", "wayBack": "Browser Back"
+    },
+    {
+      "id": "N57", "screens": ["S8"], "label": "[student's link]", "type": "link", "target": "outside Takhti",
+      "result": "Opens the student's work in a new tab, and says so",
+      "condition": "None", "wayBack": "Close the new tab"
+    },
+    {
+      "id": "N58", "screens": ["S8"], "label": "Save mark", "type": "button", "target": "S8",
+      "result": "Saves the mark and says Mark saved",
+      "condition": "Mark is between 0 and the total", "wayBack": "Back link"
+    },
+    {
+      "id": "N59", "screens": ["S8"], "label": "Save and open next", "type": "button", "target": "S8",
+      "result": "Saves the mark and opens the next waiting submission",
+      "condition": "Mark is between 0 and the total, more work is waiting", "wayBack": "Browser Back, or the Back link"
+    },
+    {
+      "id": "N60", "screens": ["S8"], "label": "Save and open next", "type": "button", "target": "S6",
+      "result": "Saves the mark and returns to To mark",
+      "condition": "Mark is between 0 and the total, nothing else is waiting", "wayBack": "Browser Back"
+    },
+    {
+      "id": "N61", "screens": ["S8"], "label": "Save mark or Save and open next", "type": "button", "target": "S8",
+      "result": "Shows a message under the mark field and keeps the text",
+      "condition": "Error: mark is empty, or outside 0 to the total", "wayBack": "Stays on the same screen"
+    },
+    {
+      "id": "N62", "screens": ["S8"], "label": "Keep editing", "type": "button", "target": "S8",
+      "result": "Closes the dialog and keeps the text",
+      "condition": "Teacher tried to leave with an unsaved mark or comment", "wayBack": "Stays on the same screen"
+    },
+    {
+      "id": "N63", "screens": ["S8"], "label": "Discard", "type": "button", "target": "screen the user chose",
+      "result": "Drops the unsaved text and leaves",
+      "condition": "Teacher tried to leave with an unsaved mark or comment", "wayBack": "Browser Back"
+    },
+
+    {
+      "id": "N64", "screens": ["Page not found"], "label": "Go to My work", "type": "button", "target": "S2",
+      "result": "Opens the student's home screen",
+      "condition": "Student opened an unknown or forbidden address", "wayBack": "Browser Back"
+    },
+    {
+      "id": "N65", "screens": ["Page not found"], "label": "Go to To mark", "type": "button", "target": "S6",
+      "result": "Opens the teacher's home screen",
+      "condition": "Teacher opened an unknown or forbidden address", "wayBack": "Browser Back"
+    }
+  ]
+}
