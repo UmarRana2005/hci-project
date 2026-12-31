@@ -1,0 +1,48 @@
+/* Every colour, size and space used in Takhti. Change them only here. */
+:root {
+  /* Colours */
+  --page: #f4f7fb;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --ink-soft: #4f5d75;
+  --blue: #1d4fa3;
+  --blue-dark: #163e82;
+  --blue-tint: #e3ecf9;
+  --rule: #b9cbe6; /* decoration only */
+  --control: #6b7a93; /* input borders */
+  --red: #b3261e;
+  --red-tint: #fcebea;
+  --green: #1b6640;
+  --green-tint: #e4f4eb;
+  --amber: #7a4b00;
+  --amber-tint: #fff1d6;
+
+  /* Type */
+  --font: 'Atkinson Hyperlegible', Arial, sans-serif;
+  --text-small: 14px;
+  --text-body: 16px;
+  --text-heading: 20px;
+  --text-title: 28px;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  /* Shapes */
+  --corner: 4px;
+  --control-height: 44px;
+  --content-width: 880px;
+  --margin-column: 96px; /* the date column of a register row */
+  --shadow: 0 4px 16px rgb(22 35 59 / 24%); /* dialogs and menus only */
+}
+
+@media (max-width: 699px) {
+  :root {
+    --margin-column: 72px;
+  }
+}
