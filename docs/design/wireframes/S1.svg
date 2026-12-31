@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680">
+  <title>S1 Sign in</title>
+  <g id="background">
+    <rect x="0" y="0" width="1280" height="680" fill="#FFFFFF"/>
+  </g>
+  <g id="top-bar">
+    <rect x="0" y="0" width="1280" height="64" fill="#F2F2F2"/>
+    <line x1="0" y1="64" x2="1280" y2="64" stroke="#999999" stroke-width="1"/>
+    <text x="48" y="39" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Takhti</text>
+  </g>
+  <g id="page-title">
+    <text x="48" y="120" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#333333">Sign in</text>
+  </g>
+  <g id="field-email-1">
+    <text x="48" y="166" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Email</text>
+    <rect x="48" y="176" width="400" height="44" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+  </g>
+  <g id="field-password-2">
+    <text x="48" y="258" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Password</text>
+    <rect x="48" y="268" width="400" height="44" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+  </g>
+  <g id="button-sign-in-3">
+    <rect x="48" y="336" width="85" height="44" rx="4" fill="#555555"/>
+    <text x="64" y="364" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Sign in</text>
+  </g>
+  <g id="demo-accounts">
+    <line x1="48" y1="412" x2="448" y2="412" stroke="#CCCCCC" stroke-width="1"/>
+    <text x="48" y="448" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Demo accounts</text>
+    <text x="48" y="474" font-family="Inter, Arial, sans-serif" font-size="16" fill="#666666">Choose one to fill in the email and password.</text>
+    <g id="demo-account-1">
+      <rect x="48" y="494" width="194" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="60" y="521" font-family="Inter, Arial, sans-serif" font-size="14" fill="#333333">Zoya Anjum, student</text>
+    </g>
+    <g id="demo-account-2">
+      <rect x="254" y="494" width="194" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="266" y="521" font-family="Inter, Arial, sans-serif" font-size="14" fill="#333333">Taha Javed, new student</text>
+    </g>
+    <g id="demo-account-3">
+      <rect x="48" y="550" width="194" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="60" y="577" font-family="Inter, Arial, sans-serif" font-size="14" fill="#333333">Farhana Siddiqui, teacher</text>
+    </g>
+    <g id="demo-account-4">
+      <rect x="254" y="550" width="194" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="266" y="577" font-family="Inter, Arial, sans-serif" font-size="14" fill="#333333">Waqas Mirza, teacher</text>
+    </g>
+  </g>
+  <g id="notes">
+    <line x1="60" y1="323" x2="552" y2="323" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="560" y="328" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">A wrong password shows a message here,</text>
+    <text x="560" y="348" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">above Sign in. The email stays in its field.</text>
+  </g>
+</svg>

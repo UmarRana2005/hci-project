@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1540" viewBox="0 0 1280 1540">
+  <title>S7 Class register</title>
+  <g id="background">
+    <rect x="0" y="0" width="1280" height="1540" fill="#FFFFFF"/>
+  </g>
+  <g id="top-bar">
+    <rect x="0" y="0" width="1280" height="64" fill="#F2F2F2"/>
+    <line x1="0" y1="64" x2="1280" y2="64" stroke="#999999" stroke-width="1"/>
+    <text x="48" y="39" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Takhti</text>
+    <g id="tab-to-mark">
+      <text x="152" y="38" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">To mark</text>
+    </g>
+    <g id="tab-database-systems">
+      <text x="246.2" y="38" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Database Systems</text>
+      <rect x="246.2" y="60" width="145.7" height="4" fill="#333333"/>
+    </g>
+    <g id="tab-web-programming">
+      <text x="423.9" y="38" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Web Programming</text>
+    </g>
+    <g id="account-menu">
+      <rect x="982.8" y="10" width="249.2" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="998.8" y="38" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Farhana Siddiqui, teacher</text>
+      <polyline points="1204,29 1210,35 1216,29" fill="none" stroke="#333333" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g id="breadcrumb">
+    <text x="48" y="96" font-family="Inter, Arial, sans-serif" font-size="14" text-decoration="underline" fill="#666666">To mark</text>
+    <text x="110.4" y="96" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">/</text>
+    <text x="123.5" y="96" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">Database Systems</text>
+  </g>
+  <g id="page-title">
+    <text x="48" y="140" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#333333">Database Systems</text>
+  </g>
+  <g id="summary">
+    <text x="48" y="168" font-family="Inter, Arial, sans-serif" font-size="16" fill="#666666">Class register, 7 students</text>
+  </g>
+  <g id="button-set-an-assignment-1">
+    <rect x="751.7" y="120" width="176.3" height="44" rx="4" fill="#555555"/>
+    <text x="767.7" y="148" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Set an assignment</text>
+  </g>
+  <g id="register-2">
+    <rect x="48" y="192" width="880" height="724" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+    <g id="register-row-3">
+      <text x="56" y="224" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#333333">Tue 5 Jan</text>
+      <text x="56" y="246" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">6 days ago</text>
+      <text x="160" y="225" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Draw an ER diagram for a library</text>
+      <text x="160" y="248" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">7 of 7 submitted, 0 to mark</text>
+      <g id="button-show-students-4">
+        <rect x="767.7" y="208" width="144.3" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+        <text x="783.7" y="236" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Show students</text>
+      </g>
+    </g>
+    <g id="register-row-5">
+      <line x1="48" y1="268" x2="928" y2="268" stroke="#CCCCCC" stroke-width="1"/>
+      <text x="56" y="300" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#333333">Sun 10 Jan</text>
+      <text x="56" y="322" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">yesterday</text>
+      <text x="160" y="301" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Normalise the clinic tables</text>
+      <text x="160" y="324" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">5 of 7 submitted, 2 to mark</text>
+      <g id="button-hide-students-6">
+        <rect x="775.2" y="284" width="136.8" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+        <text x="791.2" y="312" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Hide students</text>
+      </g>
+    </g>
+    <g id="student-row-7">
+      <line x1="160" y1="344" x2="928" y2="344" stroke="#CCCCCC" stroke-width="1"/>
+      <text x="176" y="380" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Areesha Kamal</text>
+      <text x="448" y="380" font-family="Inter, Arial, sans-serif" font-size="16" fill="#666666">Marked, 18 out of 20</text>
+      <g id="button-change-mark-8">
+        <rect x="779" y="352" width="133" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+        <text x="795" y="380" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Change mark</text>
+      </g>
+    </g>
+    <g id="student-row-9">
+      <line x1="160" y1="404" x2="928" y2="404" stroke="#CCCCCC" stroke-width="1"/>
+      <text x="176" y="440" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Danish Latif</text>
+      <text x="448" y="440" font-family="Inter, Arial, sans-serif" font-size="16" fill="#666666">Marked, 15 out of 20</text>
+      <g id="button-change-mark-10">
+        <rect x="779" y="412" width="133" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+        <text x="795" y="440" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Change mark</text>
+      </g>
+    </g>
+    <g id="student-row-11">
+      <line x1="160" y1="464" x2="928" y2="464" stroke="#CCCCCC" stroke-width="1"/>
+      <text x="176" y="500" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Hamdan Rafiq</text>
+      <text x="448" y="500" font-family="Inter, Arial, sans-serif" font-size="16" fill="#666666">Submitted, on time</text>
+      <g id="button-mark-12">
+        <rect x="841.8" y="472" width="70.2" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+        <text x="857.8" y="500" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Mark</text>
+      </g>
+    </g>
+    <g id="student-row-13">
+      <line x1="160" y1="524" x2="928" y2="524" stroke="#CCCCCC" stroke-width="1"/>
+      <text x="176" y="560" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Mahnoor Iqbal</text>
+      <text x="448" y="560" font-family="Inter, Arial, sans-serif" font-size="16" fill="#666666">Marked, 14 out of 20</text>
+      <g id="button-change-mark-14">
+        <rect x="779" y="532" width="133" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+        <text x="795" y="560" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Change mark</text>
+      </g>
+    </g>
+    <g id="student-row-15">
+      <line x1="160" y1="584" x2="928" y2="584" stroke="#CCCCCC" stroke-width="1"/>
+      <text x="176" y="620" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Rameen Butt</text>
+      <text x="448" y="620" font-family="Inter, Arial, sans-serif" font-size="16" fill="#666666">Not submitted</text>
+    </g>
+    <g id="student-row-16">
+      <line x1="160" y1="644" x2="928" y2="644" stroke="#CCCCCC" stroke-width="1"/>
+      <text x="176" y="680" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Saad Mehmood</text>
+      <text x="448" y="680" font-family="Inter, Arial, sans-serif" font-size="16" fill="#666666">Not submitted</text>
+    </g>
+    <g id="student-row-17">
+      <line x1="160" y1="704" x2="928" y2="704" stroke="#CCCCCC" stroke-width="1"/>
+      <text x="176" y="740" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Zoya Anjum</text>
+      <text x="448" y="740" font-family="Inter, Arial, sans-serif" font-size="16" fill="#666666">Submitted, on time</text>
+      <g id="button-mark-18">
+        <rect x="841.8" y="712" width="70.2" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+        <text x="857.8" y="740" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Mark</text>
+      </g>
+    </g>
+    <g id="register-row-19">
+      <line x1="48" y1="764" x2="928" y2="764" stroke="#CCCCCC" stroke-width="1"/>
+      <text x="56" y="796" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#333333">Thu 14 Jan</text>
+      <text x="56" y="818" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">in 3 days</text>
+      <text x="160" y="797" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Write ten SQL queries</text>
+      <text x="160" y="820" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">0 of 7 submitted, 0 to mark</text>
+      <g id="button-show-students-20">
+        <rect x="767.7" y="780" width="144.3" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+        <text x="783.7" y="808" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Show students</text>
+      </g>
+    </g>
+    <g id="register-row-21">
+      <line x1="48" y1="840" x2="928" y2="840" stroke="#CCCCCC" stroke-width="1"/>
+      <text x="56" y="872" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#333333">Mon 25 Jan</text>
+      <text x="56" y="894" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">in 14 days</text>
+      <text x="160" y="873" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Explain a transaction failure</text>
+      <text x="160" y="896" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">0 of 7 submitted, 0 to mark</text>
+      <g id="button-show-students-22">
+        <rect x="767.7" y="856" width="144.3" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+        <text x="783.7" y="884" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Show students</text>
+      </g>
+    </g>
+    <line x1="144" y1="192" x2="144" y2="916" stroke="#666666" stroke-width="2"/>
+  </g>
+  <g id="notes">
+    <line x1="932" y1="225" x2="960" y2="225" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="968" y="230" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">Register row: due date margin (96 px),</text>
+    <text x="968" y="250" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">line, title and counts, one action.</text>
+    <line x1="932" y1="375" x2="960" y2="375" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="968" y="380" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">The row opens in place. It lists every</text>
+    <text x="968" y="400" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">student, including those who have not</text>
+    <text x="968" y="420" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">submitted.</text>
+  </g>
+  <g id="dialog-title">
+    <line x1="48" y1="960" x2="1232" y2="960" stroke="#999999" stroke-width="1"/>
+    <text x="48" y="1000" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">S7 Class register: dialog after "Set an assignment"</text>
+  </g>
+  <g id="dialog-set-an-assignment">
+    <rect x="48" y="1024" width="600" height="480" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+    <text x="72" y="1064" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Set an assignment</text>
+    <g id="field-title-23">
+      <text x="72" y="1102" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Title</text>
+      <rect x="72" y="1112" width="552" height="44" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+    </g>
+    <g id="field-instructions-24">
+      <text x="72" y="1190" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Instructions</text>
+      <rect x="72" y="1200" width="552" height="96" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+    </g>
+    <g id="field-due-date-25">
+      <text x="72" y="1330" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Due date</text>
+      <text x="72" y="1352" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">Due at 11:59 pm on this day</text>
+      <rect x="72" y="1362" width="264" height="44" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+    </g>
+    <g id="field-total-marks-26">
+      <text x="360" y="1330" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Total marks</text>
+      <text x="360" y="1352" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">A whole number, such as 20</text>
+      <rect x="360" y="1362" width="264" height="44" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+    </g>
+    <g id="button-set-assignment-27">
+      <rect x="72" y="1434" width="153.2" height="44" rx="4" fill="#555555"/>
+      <text x="88" y="1462" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Set assignment</text>
+    </g>
+    <g id="button-cancel-28">
+      <rect x="237.2" y="1434" width="84.5" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="253.2" y="1462" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Cancel</text>
+    </g>
+  </g>
+  <g id="dialog-notes">
+    <line x1="652" y1="1134" x2="680" y2="1134" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="688" y="1139" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">A message appears under Title if it is empty,</text>
+    <text x="688" y="1159" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">and under Due date if the day is in the past.</text>
+  </g>
+</svg>

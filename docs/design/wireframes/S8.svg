@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="868" viewBox="0 0 1280 868">
+  <title>S8 Mark submission</title>
+  <g id="background">
+    <rect x="0" y="0" width="1280" height="868" fill="#FFFFFF"/>
+  </g>
+  <g id="top-bar">
+    <rect x="0" y="0" width="1280" height="64" fill="#F2F2F2"/>
+    <line x1="0" y1="64" x2="1280" y2="64" stroke="#999999" stroke-width="1"/>
+    <text x="48" y="39" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Takhti</text>
+    <g id="tab-to-mark">
+      <text x="152" y="38" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">To mark</text>
+    </g>
+    <g id="tab-database-systems">
+      <text x="246.2" y="38" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Database Systems</text>
+      <rect x="246.2" y="60" width="145.7" height="4" fill="#333333"/>
+    </g>
+    <g id="tab-web-programming">
+      <text x="423.9" y="38" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Web Programming</text>
+    </g>
+    <g id="account-menu">
+      <rect x="982.8" y="10" width="249.2" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="998.8" y="38" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Farhana Siddiqui, teacher</text>
+      <polyline points="1204,29 1210,35 1216,29" fill="none" stroke="#333333" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g id="breadcrumb">
+    <text x="48" y="96" font-family="Inter, Arial, sans-serif" font-size="14" text-decoration="underline" fill="#666666">To mark</text>
+    <text x="110.4" y="96" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">/</text>
+    <text x="123.5" y="96" font-family="Inter, Arial, sans-serif" font-size="14" text-decoration="underline" fill="#666666">Database Systems</text>
+    <text x="254.5" y="96" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">/</text>
+    <text x="267.5" y="96" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">Mark submission</text>
+  </g>
+  <g id="back-link">
+    <polyline points="56,121 50,127 56,133" fill="none" stroke="#333333" stroke-width="1.5"/>
+    <text x="66" y="132" font-family="Inter, Arial, sans-serif" font-size="16" text-decoration="underline" fill="#333333">Back to To mark</text>
+  </g>
+  <g id="page-title">
+    <text x="48" y="176" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#333333">Mark submission</text>
+  </g>
+  <g id="student-and-assignment">
+    <text x="48" y="204" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Zoya Anjum, Normalise the clinic tables</text>
+  </g>
+  <g id="submission-panel">
+    <rect x="48" y="228" width="880" height="212" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+    <text x="72" y="264" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Student's work</text>
+    <text x="72" y="294" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Submitted, on time</text>
+    <text x="248" y="294" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Sat 9 Jan, 6:40 pm</text>
+    <text x="72" y="328" font-family="Inter, Arial, sans-serif" font-size="16" text-decoration="underline" fill="#333333">https://example.com/zoya/clinic-tables</text>
+    <text x="72" y="350" font-family="Inter, Arial, sans-serif" font-size="14" fill="#666666">Opens in a new tab</text>
+    <text x="72" y="384" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Note from the student</text>
+    <text x="72" y="408" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">I split the visits table in two. My reasons are on page 2.</text>
+  </g>
+  <g id="mark-panel">
+    <rect x="48" y="464" width="880" height="364" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+    <text x="72" y="500" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#333333">Your mark</text>
+    <g id="field-mark-1">
+      <text x="72" y="538" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Mark</text>
+      <rect x="72" y="548" width="96" height="44" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+      <text x="180" y="576" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">out of 20</text>
+    </g>
+    <g id="field-comment-2">
+      <text x="72" y="630" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#333333">Comment</text>
+      <rect x="72" y="640" width="560" height="96" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+    </g>
+    <g id="button-save-and-open-next-3">
+      <rect x="72" y="760" width="185.6" height="44" rx="4" fill="#555555"/>
+      <text x="88" y="788" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Save and open next</text>
+    </g>
+    <g id="button-save-mark-4">
+      <rect x="269.6" y="760" width="111.9" height="44" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+      <text x="285.6" y="788" font-family="Inter, Arial, sans-serif" font-size="16" fill="#333333">Save mark</text>
+    </g>
+  </g>
+  <g id="notes">
+    <line x1="932" y1="127" x2="960" y2="127" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="968" y="132" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">Says "Back to Database Systems" if the</text>
+    <text x="968" y="152" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">teacher came from the Class register.</text>
+    <line x1="932" y1="569" x2="960" y2="569" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="968" y="574" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">A mark outside 0 to 20 shows a</text>
+    <text x="968" y="594" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">message directly under this field.</text>
+    <line x1="932" y1="780" x2="960" y2="780" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="968" y="785" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">After the last submission, "Save and</text>
+    <text x="968" y="805" font-family="Inter, Arial, sans-serif" font-size="14" font-style="italic" fill="#666666">open next" returns to To mark.</text>
+  </g>
+</svg>
