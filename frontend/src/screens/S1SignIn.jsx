@@ -4,6 +4,7 @@ import { send } from '../api.js';
 import { Field } from '../components/Field.jsx';
 import { ErrorMessage } from '../components/Message.jsx';
 import { PageTitle } from '../components/Page.jsx';
+import { Button } from '../components/ui/Button.jsx';
 import { homeOf, useUser } from '../user.jsx';
 
 const DEMO_PASSWORD = 'takhti123';
@@ -61,60 +62,72 @@ export function S1SignIn() {
   }
 
   return (
-    <>
-      <header className="top-bar">
-        <div className="top-bar-inside">
-          <span className="product-name">Takhti</span>
-        </div>
-      </header>
-      <main className="content">
-        <PageTitle>Sign in</PageTitle>
-        <div className="sign-in">
-          <form onSubmit={signIn} noValidate>
-            <Field
-              id="email"
-              label="Email"
-              type="email"
-              autoComplete="username"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-            <Field
-              id="password"
-              label="Password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-            {error?.kind === 'connection' && (
-              <ErrorMessage tryAgain={signIn}>
-                The connection was lost. Your email and password are still here.
-              </ErrorMessage>
-            )}
-            {error && error.kind !== 'connection' && <ErrorMessage>{error.message}</ErrorMessage>}
-            <div className="button-row">
-              <button ref={signInButton} type="submit" className="button button-main">
-                {busy ? 'Signing in…' : 'Sign in'}
-              </button>
+    <div className="sign-in-page">
+      <main className="sign-in-frame">
+        <div className="sign-in-split">
+          <aside className="sign-in-visual">
+            <img src="/images/takhti_logo_cutout.png" alt="Takhti" className="sign-in-logo" />
+            <div className="sign-in-visual-copy">
+              <h2>Learning Management System</h2>
+              <p>Track assignments, submit work links, and grade submissions in one clean register.</p>
             </div>
-          </form>
+            <img
+              src="/images/login_page.png"
+              alt="Students and a teacher collaborating around an online learning board"
+              className="sign-in-illustration"
+            />
+          </aside>
 
-          <section className="demo-accounts">
-            <h2>Demo accounts</h2>
-            <p className="soft">Choose one to fill in the email and password.</p>
-            <ul>
-              {DEMO_ACCOUNTS.map((account) => (
-                <li key={account.email}>
-                  <button type="button" className="button button-quiet" onClick={() => fillIn(account)}>
-                    {account.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
+          <section className="sign-in-form-pane">
+            <PageTitle below={<p className="soft">Sign in with your email and password to continue.</p>}>
+              Sign in
+            </PageTitle>
+            <form onSubmit={signIn} noValidate>
+              <Field
+                id="email"
+                label="Email"
+                type="email"
+                autoComplete="username"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+              <Field
+                id="password"
+                label="Password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+              {error?.kind === 'connection' && (
+                <ErrorMessage tryAgain={signIn}>
+                  The connection was lost. Your email and password are still here.
+                </ErrorMessage>
+              )}
+              {error && error.kind !== 'connection' && <ErrorMessage>{error.message}</ErrorMessage>}
+              <div className="button-row">
+                <Button ref={signInButton} type="submit" variant="main" className="w-full">
+                  {busy ? 'Signing in…' : 'Sign in'}
+                </Button>
+              </div>
+            </form>
+
+            <section className="demo-accounts">
+              <h2>Demo accounts</h2>
+              <p className="soft small">Choose one to fill in the email and password.</p>
+              <ul>
+                {DEMO_ACCOUNTS.map((account) => (
+                  <li key={account.email}>
+                    <Button type="button" variant="quiet" onClick={() => fillIn(account)}>
+                      {account.label}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </section>
         </div>
       </main>
-    </>
+    </div>
   );
 }

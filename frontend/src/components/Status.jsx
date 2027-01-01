@@ -1,25 +1,40 @@
+import { CircleAlert, CircleCheck, CircleDashed, Clock } from 'lucide-react';
 import { isPast } from '../dates.js';
+import { Badge } from './ui/Badge.jsx';
 
 // The state of a piece of work, always as a word and never as colour alone.
 // Teachers read "Not submitted, overdue", because they look at other people's work.
 export function WorkStatus({ submission, assignment, forTeacher = false }) {
   if (!submission) {
     return isPast(assignment.dueDate) ? (
-      <span className="status status-red">{forTeacher ? 'Not submitted, overdue' : 'Overdue'}</span>
+      <Badge tone="red">
+        <CircleAlert size={14} aria-hidden="true" />
+        {forTeacher ? 'Not submitted, overdue' : 'Overdue'}
+      </Badge>
     ) : (
-      <span className="status">Not submitted</span>
+      <Badge tone="neutral">
+        <CircleDashed size={14} aria-hidden="true" />
+        Not submitted
+      </Badge>
     );
   }
   if (submission.mark !== null) {
     return (
-      <span className="status status-green">
+      <Badge tone="green">
+        <CircleCheck size={14} aria-hidden="true" />
         Marked, {submission.mark} out of {assignment.totalMarks}
-      </span>
+      </Badge>
     );
   }
   return submission.late ? (
-    <span className="status status-amber">Submitted, late</span>
+    <Badge tone="amber">
+      <Clock size={14} aria-hidden="true" />
+      Submitted, late
+    </Badge>
   ) : (
-    <span className="status status-green">Submitted, on time</span>
+    <Badge tone="green">
+      <CircleCheck size={14} aria-hidden="true" />
+      Submitted, on time
+    </Badge>
   );
 }

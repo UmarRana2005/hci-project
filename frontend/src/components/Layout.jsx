@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, Outlet, ScrollRestoration, useLocation, useMatch, useOutletContext } from 'react-router';
-import { ChevronDown } from 'lucide-react';
+import { BookOpen, CheckSquare, ChevronDown, ClipboardList, LogOut } from 'lucide-react';
 import { send } from '../api.js';
+import { avatarFor } from '../lib/media.js';
 import { homeOf, useUser } from '../user.jsx';
 import { LoadError } from './Loading.jsx';
 import { PageNotFound } from './PageNotFound.jsx';
@@ -29,7 +30,9 @@ export function Layout() {
       </a>
       <header className="top-bar">
         <div className="top-bar-inside">
-          <span className="product-name">Takhti</span>
+          <Link to={homeOf(user).path} className="brand-mark">
+            <img src="/images/takhti_logo_cutout.png" alt="Takhti" className="brand-logo" />
+          </Link>
           <Tabs user={user} courseOfSubmission={courseOfSubmission} />
           <AccountMenu user={user} />
         </div>
@@ -55,19 +58,21 @@ function Tabs({ user, courseOfSubmission }) {
   let tabs;
   if (user.role === 'student') {
     tabs = [
-      { to: '/my-work', label: 'My work', on: pathname === '/my-work' },
+      { to: '/my-work', label: 'My work', icon: ClipboardList, on: pathname === '/my-work' },
       {
         to: '/courses',
         label: 'Courses',
+        icon: BookOpen,
         on: pathname.startsWith('/courses') || pathname.startsWith('/assignments'), // S3, S4, S5
       },
     ];
   } else {
     tabs = [
-      { to: '/teaching', label: 'To mark', on: pathname === '/teaching' },
+      { to: '/teaching', label: 'To mark', icon: CheckSquare, on: pathname === '/teaching' },
       ...user.courses.map((course) => ({
         to: `/teaching/courses/${course.id}`,
         label: course.title,
+        icon: BookOpen,
         on:
           pathname === `/teaching/courses/${course.id}` ||
           (onSubmission !== null && courseOfSubmission === course.id),
@@ -77,11 +82,15 @@ function Tabs({ user, courseOfSubmission }) {
 
   return (
     <nav className="tabs" aria-label="Main">
-      {tabs.map((tab) => (
-        <Link key={tab.to} to={tab.to} className="tab" aria-current={tab.on ? 'page' : undefined}>
-          {tab.label}
-        </Link>
-      ))}
+      {tabs.map((tab) => {
+        const Icon = tab.icon;
+        return (
+          <Link key={tab.to} to={tab.to} className="tab" aria-current={tab.on ? 'page' : undefined}>
+            <Icon size={17} aria-hidden="true" />
+            {tab.label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }
@@ -122,12 +131,16 @@ function AccountMenu({ user }) {
         aria-controls="account-menu"
         onClick={() => setOpen(!open)}
       >
-        {user.name}, {user.role}
+        <img src={avatarFor(user.name)} alt="" className="avatar-sm" aria-hidden="true" />
+        <span>
+          {user.name}, {user.role}
+        </span>
         <ChevronDown size={16} aria-hidden="true" />
       </button>
       {open && (
         <div className="account-menu" id="account-menu">
           <Link to="/sign-out" onClick={() => setOpen(false)}>
+            <LogOut size={16} aria-hidden="true" />
             Sign out
           </Link>
         </div>

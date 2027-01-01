@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
 import './tokens.css';
 import './app.css';
 import { UserProvider } from './user.jsx';
@@ -20,9 +23,9 @@ import { S8MarkSubmission } from './screens/S8MarkSubmission.jsx';
 const router = createBrowserRouter([
   { path: '/', element: <GoHome /> },
   { path: '/sign-in', element: <S1SignIn /> },
-  { path: '/sign-out', element: <SignOut /> }, // an action, not a screen
+  { path: '/sign-out', element: <SignOut /> },
   {
-    element: <Layout />, // the top bar; sends signed-out users to S1
+    element: <Layout />,
     children: [
       {
         element: <OnlyFor role="student" />,

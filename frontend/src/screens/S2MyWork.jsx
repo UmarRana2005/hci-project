@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { AlertCircle, CalendarClock, CheckCircle2 } from 'lucide-react';
 import { AssignmentRow } from '../components/AssignmentRow.jsx';
 import { Loaded } from '../components/Loading.jsx';
 import { PageTitle } from '../components/Page.jsx';
@@ -13,7 +14,9 @@ export function S2MyWork() {
     <Loaded load={load} title="My work" shape="register">
       {(work) => (
         <>
-          <PageTitle>My work</PageTitle>
+          <PageTitle below={<p className="soft">Your upcoming deadlines, overdue tasks, and recent marks.</p>}>
+            My work
+          </PageTitle>
           {work.hasCourses ? <WorkList work={work} /> : <NoCourses />}
         </>
       )}
@@ -39,6 +42,36 @@ function WorkList({ work }) {
 
   return (
     <>
+      <div className="stats-grid">
+        <div className="stat-card">
+          <span className="stat-icon stat-icon-red" aria-hidden="true">
+            <AlertCircle size={20} />
+          </span>
+          <div>
+            <div className="stat-value">{work.overdue.length}</div>
+            <div className="stat-label">Overdue</div>
+          </div>
+        </div>
+        <div className="stat-card">
+          <span className="stat-icon stat-icon-blue" aria-hidden="true">
+            <CalendarClock size={20} />
+          </span>
+          <div>
+            <div className="stat-value">{work.dueSoon.length}</div>
+            <div className="stat-label">Due in 7 days</div>
+          </div>
+        </div>
+        <div className="stat-card">
+          <span className="stat-icon stat-icon-green" aria-hidden="true">
+            <CheckCircle2 size={20} />
+          </span>
+          <div>
+            <div className="stat-value">{work.recentlyMarked.length}</div>
+            <div className="stat-label">Recently marked</div>
+          </div>
+        </div>
+      </div>
+
       <Register>
         {work.overdue.length > 0 && <RegisterGroup title="Overdue">{work.overdue.map(row)}</RegisterGroup>}
         <RegisterGroup title="Due in the next 7 days" emptyText="Nothing is due in the next 7 days.">

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
+import { Plus } from 'lucide-react';
 import { send } from '../api.js';
 import { Loaded } from '../components/Loading.jsx';
 import { DoneMessage } from '../components/Message.jsx';
@@ -7,7 +8,9 @@ import { Breadcrumb, PageTitle } from '../components/Page.jsx';
 import { Register, RegisterRow } from '../components/Register.jsx';
 import { SetAssignmentDialog } from '../components/SetAssignmentDialog.jsx';
 import { WorkStatus } from '../components/Status.jsx';
+import { Button } from '../components/ui/Button.jsx';
 import { formatDay } from '../dates.js';
+import { avatarFor, courseImageFor } from '../lib/media.js';
 import { useLoad } from '../useLoad.js';
 
 // S7 Class register (F6, F7)
@@ -48,16 +51,20 @@ function ClassRegister({ register, setRegister }) {
   return (
     <>
       <Breadcrumb parts={[{ label: 'To mark', to: '/teaching' }, { label: course.title }]} />
-      <PageTitle
-        below={<p className="soft">Class register, {studentCount} students</p>}
-        button={
-          <button type="button" className="button button-main" onClick={() => setSetting(true)}>
-            Set an assignment
-          </button>
-        }
-      >
-        {course.title}
-      </PageTitle>
+      <div className="course-header-card">
+        <img src={courseImageFor(course.title)} alt="" className="course-header-thumb" aria-hidden="true" />
+        <PageTitle
+          below={<p className="soft">Class register, {studentCount} students</p>}
+          button={
+            <Button type="button" variant="main" onClick={() => setSetting(true)}>
+              <Plus size={18} aria-hidden="true" />
+              Set an assignment
+            </Button>
+          }
+        >
+          {course.title}
+        </PageTitle>
+      </div>
       <DoneMessage>{doneText}</DoneMessage>
 
       {assignments.length === 0 ? (
@@ -100,17 +107,20 @@ function AssignmentWithStudents({ assignment, courseId, isOpen, onToggle }) {
       title={assignment.title}
       details={`${submittedCount} of ${students.length} submitted, ${toMarkCount} to mark`}
       end={
-        <button type="button" className="button" aria-expanded={isOpen} onClick={onToggle}>
+        <Button type="button" aria-expanded={isOpen} onClick={onToggle}>
           {isOpen ? 'Hide students' : 'Show students'}
           <span className="hidden-text"> for {assignment.title}</span>
-        </button>
+        </Button>
       }
     >
       {isOpen && (
         <ul className="student-list">
           {students.map((student) => (
             <li key={student.id}>
-              <span>{student.name}</span>
+              <span className="person-row">
+                <img src={avatarFor(student.name)} alt="" className="avatar-sm" aria-hidden="true" />
+                <span>{student.name}</span>
+              </span>
               <span>
                 <WorkStatus submission={student.submission} assignment={assignment} forTeacher />
               </span>

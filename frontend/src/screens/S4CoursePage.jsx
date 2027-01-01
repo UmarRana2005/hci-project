@@ -3,6 +3,7 @@ import { AssignmentRow } from '../components/AssignmentRow.jsx';
 import { Loaded } from '../components/Loading.jsx';
 import { BackLink, Breadcrumb, PageTitle } from '../components/Page.jsx';
 import { Register, RegisterGroup } from '../components/Register.jsx';
+import { courseImageFor } from '../lib/media.js';
 import { useLoad } from '../useLoad.js';
 
 // S4 Course page (F2)
@@ -16,7 +17,10 @@ export function S4CoursePage() {
         <>
           <Breadcrumb parts={[{ label: 'Courses', to: '/courses' }, { label: course.title }]} />
           <BackLink to="/courses" name="Courses" />
-          <PageTitle below={<p className="soft">Taught by {course.teacher}</p>}>{course.title}</PageTitle>
+          <div className="course-header-card">
+            <img src={courseImageFor(course.title)} alt="" className="course-header-thumb" aria-hidden="true" />
+            <PageTitle below={<p className="soft">Taught by {course.teacher}</p>}>{course.title}</PageTitle>
+          </div>
           {toDo.length + submitted.length + marked.length === 0 ? (
             <div className="empty">
               <p>No assignments yet. They appear here when {course.teacher} sets them.</p>

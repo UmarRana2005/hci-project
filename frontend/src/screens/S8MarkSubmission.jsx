@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useOutletContext, useParams } from 'react-router';
+import { ArrowRight, Check } from 'lucide-react';
 import { send } from '../api.js';
 import { checkMark } from '../checks.js';
 import { Field } from '../components/Field.jsx';
@@ -8,7 +9,11 @@ import { Loaded } from '../components/Loading.jsx';
 import { DoneMessage, ErrorMessage } from '../components/Message.jsx';
 import { BackLink, Breadcrumb, PageTitle } from '../components/Page.jsx';
 import { WorkLink } from '../components/WorkLink.jsx';
+import { Badge } from '../components/ui/Badge.jsx';
+import { Button } from '../components/ui/Button.jsx';
+import { Card } from '../components/ui/Card.jsx';
 import { formatTime } from '../dates.js';
+import { avatarFor } from '../lib/media.js';
 import { useLoad } from '../useLoad.js';
 import { useUser } from '../user.jsx';
 
@@ -57,8 +62,11 @@ function MarkSubmission({ submission }) {
       )}
       <PageTitle
         below={
-          <p>
-            {student}, {assignment.title}
+          <p className="person-row soft">
+            <img src={avatarFor(student)} alt="" className="avatar-sm" aria-hidden="true" />
+            <span>
+              {student}, {assignment.title}
+            </span>
           </p>
         }
       >
@@ -66,13 +74,13 @@ function MarkSubmission({ submission }) {
       </PageTitle>
       <DoneMessage>{state?.saved && 'Mark saved. This is the next submission.'}</DoneMessage>
 
-      <section className="panel">
+      <Card>
         <h2>Student’s work</h2>
         <p className="facts">
           {submission.late ? (
-            <span className="status status-amber">Submitted, late</span>
+            <Badge tone="amber">Submitted, late</Badge>
           ) : (
-            <span className="status status-green">Submitted, on time</span>
+            <Badge tone="green">Submitted, on time</Badge>
           )}
           <span>{formatTime(submission.submittedAt)}</span>
         </p>
@@ -80,7 +88,7 @@ function MarkSubmission({ submission }) {
         <WorkLink href={submission.link} />
         <h3>Note from the student</h3>
         <p className="typed-text">{submission.note || 'No note.'}</p>
-      </section>
+      </Card>
 
       <MarkForm submission={submission} />
     </>
@@ -176,12 +184,14 @@ function MarkForm({ submission }) {
       {sendError && sendError.kind !== 'connection' && <ErrorMessage>{sendError.message}</ErrorMessage>}
       <DoneMessage>{doneText}</DoneMessage>
       <div className="button-row">
-        <button type="submit" className="button button-main">
+        <Button type="submit" variant="main">
           Save and open next
-        </button>
-        <button type="button" className="button" onClick={() => save(false)}>
+          <ArrowRight size={17} aria-hidden="true" />
+        </Button>
+        <Button type="button" onClick={() => save(false)}>
+          <Check size={17} aria-hidden="true" />
           Save mark
-        </button>
+        </Button>
       </div>
       <LeaveGuard unsaved={unsaved} />
     </form>

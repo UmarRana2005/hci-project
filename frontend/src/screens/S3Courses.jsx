@@ -5,6 +5,9 @@ import { Field } from '../components/Field.jsx';
 import { Loaded } from '../components/Loading.jsx';
 import { ErrorMessage } from '../components/Message.jsx';
 import { PageTitle } from '../components/Page.jsx';
+import { Badge } from '../components/ui/Badge.jsx';
+import { Button } from '../components/ui/Button.jsx';
+import { courseImageFor } from '../lib/media.js';
 import { useLoad } from '../useLoad.js';
 import { useUser } from '../user.jsx';
 
@@ -16,7 +19,9 @@ export function S3Courses() {
     <Loaded load={load} title="Courses" shape="courses">
       {(courses) => (
         <>
-          <PageTitle>Courses</PageTitle>
+          <PageTitle below={<p className="soft">Open your enrolled courses or join new classes.</p>}>
+            Courses
+          </PageTitle>
           <section className="section">
             <h2>Your courses</h2>
             <YourCourses courses={courses.yours} />
@@ -36,9 +41,12 @@ function YourCourses({ courses }) {
     <ul className="course-list">
       {courses.map((course) => (
         <li key={course.id}>
-          <div>
-            <h3>{course.title}</h3>
-            <p className="small soft">Taught by {course.teacher}</p>
+          <div className="course-identity">
+            <img src={courseImageFor(course.title)} alt="" className="course-thumb" aria-hidden="true" />
+            <div>
+              <h3>{course.title}</h3>
+              <p className="small soft">Taught by {course.teacher}</p>
+            </div>
           </div>
           <OpenCourse course={course} />
         </li>
@@ -90,16 +98,15 @@ function OpenForEnrolment({ courses }) {
           {found.length === 0 ? (
             <div className="empty">
               <p>No course matches “{search.trim()}”. Check the spelling, or search for a teacher.</p>
-              <button
+              <Button
                 type="button"
-                className="button"
                 onClick={() => {
                   setSearch('');
                   searchField.current.focus();
                 }}
               >
                 Clear search
-              </button>
+              </Button>
             </div>
           ) : (
             <ul className="course-list">
@@ -155,39 +162,42 @@ function EnrolRow({ course, enrolled, onChange }) {
 
   return (
     <li>
-      <div>
-        <h3>{course.title}</h3>
-        <p className="small soft">
-          Taught by {course.teacher}.{!isFull && ` ${course.placesLeft} of ${course.places} places left.`}
-        </p>
-        <p className="small soft">{course.description}</p>
-        <p role="status" className={enrolled ? 'small' : 'hidden-text'}>
-          {enrolled && 'You are enrolled.'}
-        </p>
-        {error?.kind === 'connection' && (
-          <ErrorMessage tryAgain={() => change(error.method)}>
-            The connection was lost, so nothing changed.
-          </ErrorMessage>
-        )}
-        {error && error.kind !== 'connection' && <ErrorMessage>{error.message}</ErrorMessage>}
+      <div className="course-identity">
+        <img src={courseImageFor(course.title)} alt="" className="course-thumb" aria-hidden="true" />
+        <div>
+          <h3>{course.title}</h3>
+          <p className="small soft">
+            Taught by {course.teacher}.{!isFull && ` ${course.placesLeft} of ${course.places} places left.`}
+          </p>
+          <p className="small soft">{course.description}</p>
+          <p role="status" className={enrolled ? 'small' : 'hidden-text'}>
+            {enrolled && 'You are enrolled.'}
+          </p>
+          {error?.kind === 'connection' && (
+            <ErrorMessage tryAgain={() => change(error.method)}>
+              The connection was lost, so nothing changed.
+            </ErrorMessage>
+          )}
+          {error && error.kind !== 'connection' && <ErrorMessage>{error.message}</ErrorMessage>}
+        </div>
       </div>
       {isFull ? (
         <div className="course-full">
-          <span className="status status-amber">Full</span>
+          <Badge tone="amber">Full</Badge>
           <p className="small soft">All {course.places} places are taken</p>
         </div>
       ) : enrolled ? (
         <div className="course-end">
-          <button type="button" className="button button-quiet" onClick={() => change('DELETE')}>
+          <Button type="button" variant="quiet" onClick={() => change('DELETE')}>
             Undo<span className="hidden-text"> enrolment in {course.title}</span>
-          </button>
+          </Button>
           <OpenCourse course={course} linkRef={action} />
         </div>
       ) : (
         <div className="course-end">
-          <button ref={action} type="button" className="button" onClick={() => change('POST')}>
+          <Button ref={action} type="button" onClick={() => change('POST')}>
             Enrol<span className="hidden-text"> in {course.title}</span>
-          </button>
+          </Button>
         </div>
       )}
     </li>
